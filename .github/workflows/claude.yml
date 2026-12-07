@@ -1,7 +1,11 @@
 # Change requests via GitHub issues: Claude implements them on a branch and answers in the issue.
 # Starts when an issue gets the label "claude", or when an issue, comment or review contains "@claude".
-# Only the repository owner can start it, so strangers cannot run it at our expense.
 # Merging the resulting pull request into main deploys via deploy.yml.
+#
+# Who may use it: the repository owner plus the GitHub logins in the repository variable CLAUDE_USERS
+# (Settings → Secrets and variables → Actions → Variables), written as a JSON list: ["alice","bob"].
+# Both must be allowed: the person who starts the run (label, comment, review) and the author of the
+# issue or pull request. So nobody can get a stranger's ticket implemented just by labeling it.
 name: Claude
 
 on:
@@ -21,8 +25,16 @@ concurrency:
 
 jobs:
   claude:
+    # 1. The person starting the run is allowed.
+    # 2. The issue or pull request was written by an allowed person, or it is a pull request Claude opened.
+    # 3. The trigger is the label "claude" or an "@claude" mention.
     if: >-
-      github.actor == github.repository_owner && (
+      (github.actor == github.repository_owner ||
+        contains(fromJSON(vars.CLAUDE_USERS || '[]'), github.actor)) &&
+      ((github.event.issue.user.login || github.event.pull_request.user.login) == github.repository_owner ||
+        (github.event.issue.user.login || github.event.pull_request.user.login) == 'claude[bot]' ||
+        contains(fromJSON(vars.CLAUDE_USERS || '[]'),
+          github.event.issue.user.login || github.event.pull_request.user.login)) && (
         (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'claude') ||
         (github.event_name == 'issues' && github.event.action == 'opened' &&
           (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude'))) ||
