@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { formatIngredientQuantity, formatServings } from '../lib/recipe/format';
+  import { formatIngredientQuantity, formatIngredientsText, formatServings } from '../lib/recipe/format';
   import type { ParseWarning, Recipe } from '../lib/recipe/types';
   import StepText from './StepText.svelte';
 
@@ -22,6 +22,20 @@
   const cookware = $derived([
     ...new Set(recipe.steps.flatMap((step) => step.cookware.map((item) => item.name))),
   ]);
+
+  let copyState = $state<'idle' | 'copied' | 'failed'>('idle');
+  let copyTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  async function copyIngredients() {
+    try {
+      await navigator.clipboard.writeText(formatIngredientsText(recipe.ingredients));
+      copyState = 'copied';
+    } catch {
+      copyState = 'failed';
+    }
+    clearTimeout(copyTimeout);
+    copyTimeout = setTimeout(() => (copyState = 'idle'), 2500);
+  }
 </script>
 
 <article>
@@ -67,6 +81,15 @@
         {/each}
       </tbody>
     </table>
+    {#if recipe.ingredients.length > 0}
+      <button type="button" class="copy" onclick={copyIngredients}>
+        {copyState === 'copied'
+          ? 'Kopiert ✓'
+          : copyState === 'failed'
+            ? 'Kopieren nicht möglich'
+            : 'Zutaten kopieren'}
+      </button>
+    {/if}
     {#if cookware.length > 0}
       <p class="muted">Geräte: {cookware.join(', ')}</p>
     {/if}
@@ -132,6 +155,11 @@
     border-radius: 6px;
     padding: 0 0.3rem;
     margin-left: 0.3rem;
+  }
+
+  .copy {
+    margin: 0.5rem 0;
+    min-height: 44px;
   }
 
   .steps {
