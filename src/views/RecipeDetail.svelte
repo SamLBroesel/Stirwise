@@ -47,7 +47,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 64px;
-    margin-top: 1rem;
+    margin: 1rem 0.75rem 0 0;
     padding: 0 1.5rem;
     border-radius: 12px;
     background: var(--accent);
@@ -61,7 +61,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 64px;
-    margin: 1rem 0 0 0.75rem;
+    margin: 1rem 0 0;
     padding: 0 1.25rem;
     border-radius: 12px;
     border: 2px solid #444;

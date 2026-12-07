@@ -540,7 +540,7 @@
    * Ingredients of the step top left, step text and tips right. Only the right column scrolls,
    * so the ingredients stay visible while reading a long step.
    */
-  @media (orientation: landscape) and (min-width: 900px) {
+  @media (orientation: landscape) and (min-width: 700px) {
     .content.split {
       display: flex;
       flex-direction: column;
@@ -565,7 +565,7 @@
   }
 
   /* Portrait / narrow: ingredients above the text and pinned to the top while scrolling. */
-  @media not ((orientation: landscape) and (min-width: 900px)) {
+  @media not ((orientation: landscape) and (min-width: 700px)) {
     .side {
       position: sticky;
       top: -1.5rem;
@@ -598,6 +598,7 @@
 
   .step-ingredients .quantity {
     text-align: right;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
   }
@@ -668,5 +669,113 @@
     background: var(--accent);
     color: #111;
     font-weight: 600;
+  }
+
+  /*
+   * Phones: the top bar wraps into two rows (close and progress, then read aloud and the two toggles),
+   * buttons get smaller. Not built for 1.5 m, but everything stays reachable.
+   */
+  @media (max-width: 700px) {
+    .top {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .icon-button {
+      min-width: 52px;
+      min-height: 52px;
+      font-size: 1.3rem;
+    }
+
+    .progress {
+      flex: 1 1 calc(100% - 52px - 0.5rem);
+      font-size: 1.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toggle {
+      flex: 1 1 0;
+      min-height: 52px;
+      padding: 0 0.5rem;
+      font-size: 0.85rem;
+      line-height: 1.2;
+    }
+
+    .voice-line {
+      font-size: 1rem;
+    }
+
+    .content {
+      padding: 1rem;
+      font-size: 1.4rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+    }
+
+    .side {
+      top: -1rem;
+      max-height: 30vh;
+      margin: -1rem 0 1rem;
+      padding-top: 1rem;
+    }
+
+    .nav-button {
+      white-space: nowrap;
+    }
+
+    .bottom {
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .nav-button {
+      min-height: 64px;
+      font-size: 1.3rem;
+    }
+  }
+
+  /* Phone held sideways: little height, so keep both bars flat. */
+  @media (max-height: 500px) {
+    .top {
+      flex-wrap: nowrap;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .progress {
+      flex: 1 1 auto;
+      white-space: nowrap;
+      font-size: 1.15rem;
+    }
+
+    .icon-button,
+    .toggle {
+      min-height: 48px;
+    }
+
+    .content {
+      padding: 0.75rem 1rem;
+      font-size: 1.25rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    .toggle {
+      flex: none;
+    }
+
+    .bottom {
+      padding: 0.25rem 0.75rem;
+    }
+
+    .nav-button {
+      min-height: 52px;
+    }
   }
 </style>

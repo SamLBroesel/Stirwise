@@ -116,7 +116,7 @@
   textarea {
     width: 100%;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: max(16px, 0.9rem);
     padding: 0.75rem;
     border-radius: 12px;
     border: 2px solid #444;

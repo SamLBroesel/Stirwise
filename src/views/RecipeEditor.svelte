@@ -38,7 +38,8 @@
     color: var(--text);
     resize: vertical;
     font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    font-size: 0.8rem;
+    /* At least 16 px, otherwise mobile browsers zoom in when the field gets focus. */
+    font-size: max(16px, 0.8rem);
     line-height: 1.5;
   }
 
@@ -55,6 +56,7 @@
   }
 
   .preview {
+    min-width: 0;
     padding: 0 1rem 1rem;
     border-radius: 12px;
     border: 2px dashed #444;

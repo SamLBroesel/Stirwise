@@ -127,6 +127,27 @@
     }
   }
 
+  /* Phones: smaller brand and tighter spacing, so logo, "+ Rezept" and the gear fit in one row. */
+  @media (max-width: 480px) {
+    .app-bar {
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      padding: 0 0.6rem;
+    }
+
+    main {
+      padding: 0.75rem;
+    }
+  }
+
   nav {
     margin-left: auto;
     display: flex;
@@ -144,6 +165,7 @@
     border-radius: 12px;
     color: var(--text);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .offline {

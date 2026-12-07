@@ -215,6 +215,27 @@
     font-weight: 700;
   }
 
+  /* Phones: smaller picture and edit button leave room for the title. */
+  @media (max-width: 480px) {
+    .recipes a:first-child {
+      gap: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .thumb {
+      width: 72px;
+      height: 54px;
+    }
+
+    .edit {
+      width: 48px;
+    }
+
+    .title {
+      font-size: 1.1rem;
+    }
+  }
+
   .empty {
     margin-top: 2rem;
     color: var(--muted);
