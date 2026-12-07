@@ -79,6 +79,16 @@ Mikrofonzugriff braucht HTTPS oder `localhost`. Für die Entwicklung: Tablet per
 
 Sprachfunktionen lassen sich nicht sinnvoll automatisiert testen. Logik dahinter (Befehlserkennung aus Text, Timer-Berechnung, Parser) so kapseln, dass sie ohne Browser-APIs mit Unit-Tests prüfbar ist.
 
+## Änderungen über GitHub-Issues
+
+Änderungswünsche kommen auch als GitHub-Issue (Label `claude` oder `@claude`, Workflow `.github/workflows/claude.yml`). Dafür gilt:
+
+- Kommentare im Issue und im Pull Request auf Deutsch, kurz und ohne Fachjargon.
+- Ist der Wunsch unklar oder gibt es mehrere sinnvolle Wege: zuerst im Issue nachfragen (konkrete Fragen, gern mit Vorschlag), nicht raten. Die Antwort kommt als neuer Kommentar mit `@claude`.
+- Nie direkt auf `main` pushen. Immer eigener Branch und Pull Request, der das Issue verlinkt (`Closes #…`). Gemergt wird nur vom Nutzer; der Merge deployt.
+- Vor dem Commit `npm run check` und `npm run test`. Sind sie nicht grün, im PR sagen, was fehlt.
+- Im PR beschreiben, was sich für den Nutzer ändert und was auf dem Tablet oder Handy von Hand zu prüfen ist (Sprache, Timer, Kochmodus lassen sich nicht automatisch testen).
+
 ## Projektphasen
 
 1. **Prototyp – Risiken klären** (abgeschlossen 03.12.2026: Architektur trägt)
