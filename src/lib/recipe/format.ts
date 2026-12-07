@@ -43,3 +43,17 @@ export function formatServings(servings: NumericAmount): string {
   const single = servings.min === servings.max && servings.min === 1;
   return `${formatNumericAmount(servings)} ${single ? 'Portion' : 'Portionen'}`;
 }
+
+/** Ingredient list as plain text, one line per ingredient ("250 g Mehl", "Salz", "1 TL Zucker (optional)"), for the clipboard. */
+export function formatIngredientsText(ingredients: readonly Ingredient[]): string {
+  return ingredients
+    .map((ingredient) => {
+      const parts = [formatIngredientQuantity(ingredient), ingredient.name];
+      const extras = [ingredient.note, ingredient.optional ? 'optional' : null].filter(
+        (part): part is string => !!part && !(part === 'optional' && ingredient.note === 'optional'),
+      );
+      const line = parts.filter((part) => part !== '').join(' ');
+      return extras.length > 0 ? `${line} (${extras.join(', ')})` : line;
+    })
+    .join('\n');
+}

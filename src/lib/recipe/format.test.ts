@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseAmount, parseNumericAmount } from './amount';
-import { formatAmount, formatQuantity, formatServings, formatTimerDuration } from './format';
-import type { NumericAmount } from './types';
+import { formatAmount, formatIngredientsText, formatQuantity, formatServings, formatTimerDuration } from './format';
+import type { Ingredient, NumericAmount } from './types';
 
 const numeric = (text: string): NumericAmount => parseNumericAmount(text)!;
 
@@ -48,5 +48,20 @@ describe('formatServings', () => {
     expect(formatServings(numeric('1'))).toBe('1 Portion');
     expect(formatServings(numeric('2-3'))).toBe('2–3 Portionen');
     expect(formatServings(numeric('4'))).toBe('4 Portionen');
+  });
+});
+
+describe('formatIngredientsText', () => {
+  const make = (name: string, amount: string | null, unit: string | null, note: string | null = null, optional = false) =>
+    ({ name, amount: amount ? parseAmount(amount) : null, unit, note, optional }) as Ingredient;
+
+  it('writes one line per ingredient', () => {
+    const text = formatIngredientsText([
+      make('Mehl', '250', 'g'),
+      make('Salz', null, null),
+      make('Paprikapulver', '1', 'EL', 'edelsüß'),
+      make('Zucker', '1/2', 'TL', null, true),
+    ]);
+    expect(text).toBe('250 g Mehl\nSalz\n1 EL Paprikapulver (edelsüß)\n1/2 TL Zucker (optional)');
   });
 });
