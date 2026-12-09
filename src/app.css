@@ -1,37 +1,44 @@
 /*
- * Colors and component colors follow docs/STIRWISE_DESIGN.md (light appearance).
+ * Colors follow docs/STIRWISE_DESIGN.md, dark appearance (section "Dunkles Erscheinungsbild").
  * Components use only these --sw-* tokens, no hex values of their own.
+ * The token names keep the roles of the design guide: --sw-ink is the main text color,
+ * --sw-green links, timers and progress, --sw-gold the primary action.
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --sw-gold: #f2a93b;
-  --sw-gold-hover: #e69a26;
+  --sw-gold-hover: #f5b65a;
   --sw-gold-active: #d88a18;
-  --sw-gold-soft: #fff0d5;
-  --sw-gold-text: #87530d;
-  --sw-bg: #f7f6f0;
-  --sw-surface: #fffdf8;
-  --sw-cream: #fff8eb;
-  --sw-ink: #25352d;
-  --sw-muted: #5f6b62;
-  --sw-green: #315441;
-  --sw-green-hover: #254333;
-  --sw-green-soft: #eaf1e9;
-  --sw-divider: #dddcd2;
+  --sw-gold-border: #d88a18;
+  --sw-on-gold: #25352d;
+  --sw-gold-soft: #3a2a10;
+  --sw-gold-text: #f2c27a;
+  --sw-bg: #121614;
+  --sw-surface: #1d2320;
+  --sw-cream: #211e17;
+  --sw-ink: #f2f0e8;
+  --sw-muted: #a9b3aa;
+  --sw-green: #8cc4a0;
+  --sw-green-hover: #a6d4b5;
+  --sw-green-soft: #1e3328;
+  --sw-divider: #343c37;
   --sw-input-border: #7d877b;
   --sw-on-dark: #ffffff;
-  --sw-success: #2f6849;
-  --sw-success-bg: #eaf3ec;
-  --sw-info: #315d78;
-  --sw-info-bg: #eaf1f7;
-  --sw-warning: #87530d;
-  --sw-warning-bg: #fff0d5;
-  --sw-error: #ad3831;
-  --sw-error-hover: #932f29;
-  --sw-error-bg: #fbedea;
-  --sw-disabled-bg: #e6e7df;
-  --sw-shadow: 0 4px 20px rgb(37 53 45 / 6%);
-  --sw-shadow-raised: 0 8px 28px rgb(37 53 45 / 10%);
+  --sw-success: #7cc495;
+  --sw-success-bg: #1a2e22;
+  --sw-info: #8bbbd9;
+  --sw-info-bg: #182a36;
+  --sw-warning: #f2c27a;
+  --sw-warning-bg: #3a2a10;
+  --sw-error: #ff8a80;
+  --sw-error-bg: #3a1d1b;
+  --sw-error-fill: #ad3831;
+  --sw-error-fill-hover: #932f29;
+  --sw-disabled-bg: #2a302c;
+  --sw-disabled-text: #8a948b;
+  --sw-disabled-border: #4a534d;
+  --sw-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+  --sw-shadow-raised: 0 8px 28px rgb(0 0 0 / 45%);
   font-family:
     system-ui,
     -apple-system,
@@ -98,8 +105,8 @@ button:hover:not(:disabled) {
 /* Primary button: gold with dark text and a thin brown outline, never white text on gold. */
 button.primary {
   background: var(--sw-gold);
-  border-color: var(--sw-gold-text);
-  color: var(--sw-ink);
+  border-color: var(--sw-gold-border);
+  color: var(--sw-on-gold);
 }
 
 button.primary:hover:not(:disabled) {
@@ -112,20 +119,20 @@ button.primary:active:not(:disabled) {
 
 /* Destructive action: white on red. */
 button.danger {
-  background: var(--sw-error);
-  border-color: var(--sw-error);
+  background: var(--sw-error-fill);
+  border-color: var(--sw-error-fill);
   color: var(--sw-on-dark);
 }
 
 button.danger:hover:not(:disabled) {
-  background: var(--sw-error-hover);
-  border-color: var(--sw-error-hover);
+  background: var(--sw-error-fill-hover);
+  border-color: var(--sw-error-fill-hover);
 }
 
 button:disabled {
   background: var(--sw-disabled-bg);
-  border-color: var(--sw-input-border);
-  color: var(--sw-muted);
+  border-color: var(--sw-disabled-border);
+  color: var(--sw-disabled-text);
   cursor: default;
 }
 

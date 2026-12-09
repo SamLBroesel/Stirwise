@@ -156,8 +156,8 @@
     flex: none;
     min-height: 48px;
     padding: 0 1.5rem;
-    background: var(--sw-error);
-    border-color: var(--sw-error);
+    background: var(--sw-error-fill);
+    border-color: var(--sw-error-fill);
     color: var(--sw-on-dark);
     font-weight: 700;
   }

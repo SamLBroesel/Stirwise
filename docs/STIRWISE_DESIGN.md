@@ -65,6 +65,41 @@ Alle Werte sind sRGB-Hexwerte.
 
 Status immer zusätzlich durch Text oder ein Symbol vermitteln. Goldene Markenaktionen und Warnungen durch Beschriftung, Symbol und Kontext unterscheiden.
 
+### Dunkles Erscheinungsbild (in der App verwendet)
+
+Die Stirwise-App nutzt das dunkle Erscheinungsbild. Es übernimmt die Rollen der hellen Palette; die Werte sind für dunkle Flächen abgeleitet. Die CSS-Variablen behalten ihre Namen, damit Komponenten nach Rolle statt nach Farbwert gestaltet werden. Kontraste wie oben berechnet.
+
+| Rolle | Hexwert | CSS-Variable | Kontrast |
+| --- | --- | --- | --- |
+| Marke, Hauptbuttons | `#F2A93B` | `--sw-gold` | 9,1:1 auf Hintergrund |
+| Hauptbutton bei Mausberührung | `#F5B65A` | `--sw-gold-hover` | |
+| Hauptbutton beim Drücken, Kontur goldener Buttons | `#D88A18` | `--sw-gold-active`, `--sw-gold-border` | |
+| Schrift auf Gold | `#25352D` | `--sw-on-gold` | 6,5:1 auf Gold, 4,7:1 auf Aktivgold |
+| Hervorhebungsflächen | `#3A2A10` | `--sw-gold-soft` | |
+| Text auf goldenen Hervorhebungen, Zutaten im Schritt | `#F2C27A` | `--sw-gold-text` | 8,4:1 auf Hervorhebung |
+| Seitenhintergrund | `#121614` | `--sw-bg` | |
+| Karten, Leisten, Eingabefelder | `#1D2320` | `--sw-surface` | |
+| Tipps, Bildplatzhalter | `#211E17` | `--sw-cream` | |
+| Überschriften und Haupttext | `#F2F0E8` | `--sw-ink` | 16:1 auf Hintergrund |
+| Zusatzinformationen | `#A9B3AA` | `--sw-muted` | 8,4:1 auf Hintergrund |
+| Links, Timer, Fortschritt, Nebenbuttons | `#8CC4A0` | `--sw-green` | 9,1:1 auf Hintergrund |
+| Grüne Aktion bei Mausberührung | `#A6D4B5` | `--sw-green-hover` | |
+| Timer- und Nebenaktionsflächen | `#1E3328` | `--sw-green-soft` | Grün darauf 6,8:1 |
+| Dekorative Trennlinien | `#343C37` | `--sw-divider` | |
+| Begrenzung von Eingabefeldern | `#7D877B` | `--sw-input-border` | 4,3:1 auf Karte |
+| Deaktiviert: Fläche, Text, Kontur | `#2A302C`, `#8A948B`, `#4A534D` | `--sw-disabled-*` | |
+
+| Status | Text und Icon | Hintergrund |
+| --- | --- | --- |
+| Erfolg | `#7CC495` | `#1A2E22` |
+| Hinweis | `#8BBBD9` | `#182A36` |
+| Warnung | `#F2C27A` | `#3A2A10` |
+| Fehler | `#FF8A80` | `#3A1D1B` |
+
+Destruktive Buttons bleiben weiße Schrift auf `#AD3831` (Hover `#932F29`, 6,2:1), Variablen `--sw-error-fill` und `--sw-error-fill-hover`. Schatten: `0 4px 20px rgb(0 0 0 / 30%)`, erhöht `0 8px 28px rgb(0 0 0 / 45%)`. Browserleiste und Startbild (`theme-color`, Manifest) verwenden den Seitenhintergrund `#121614`.
+
+Abweichend vom hellen Erscheinungsbild: Gold ist auf dunklem Grund auch für Text kontraststark, bleibt aber der Hauptaktion und Hervorhebungen vorbehalten. Grün übernimmt Text-Rollen in der hellen Variante `#8CC4A0`. Goldene Buttons erhalten eine Kontur in `#D88A18` statt Braun.
+
 ## 4. Kontrast und Zugänglichkeit
 
 - Goldene Hauptbuttons erhalten dunkelgrüne Schrift (`#25352D`), keine weiße Schrift.

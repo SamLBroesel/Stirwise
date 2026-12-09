@@ -507,8 +507,8 @@
 
   .voice-toggle.awake {
     background: var(--sw-gold);
-    border-color: var(--sw-gold-text);
-    color: var(--sw-ink);
+    border-color: var(--sw-gold-border);
+    color: var(--sw-on-gold);
     font-weight: 700;
   }
 
@@ -677,8 +677,8 @@
 
   a.nav-button.primary {
     background: var(--sw-gold);
-    border: 2px solid var(--sw-gold-text);
-    color: var(--sw-ink);
+    border: 2px solid var(--sw-gold-border);
+    color: var(--sw-on-gold);
     font-weight: 600;
   }
 

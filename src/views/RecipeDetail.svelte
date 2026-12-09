@@ -50,9 +50,9 @@
     margin: 1rem 0.75rem 0 0;
     padding: 0 1.5rem;
     border-radius: 12px;
-    border: 2px solid var(--sw-gold-text);
+    border: 2px solid var(--sw-gold-border);
     background: var(--sw-gold);
-    color: var(--sw-ink);
+    color: var(--sw-on-gold);
     font-size: 1.2rem;
     font-weight: 600;
     text-decoration: none;
