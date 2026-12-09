@@ -24,7 +24,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--sw-cream);
+    background: var(--sw-surface-raised);
     color: var(--sw-muted);
     font-size: 2.2rem;
   }

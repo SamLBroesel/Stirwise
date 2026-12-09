@@ -43,7 +43,7 @@
   }
 
   .ingredient {
-    color: var(--sw-gold-text);
+    color: var(--c-highlight);
     font-weight: 700;
   }
 
@@ -55,8 +55,8 @@
     white-space: nowrap;
     padding: 0 0.4rem;
     border-radius: 6px;
-    background: var(--sw-green-soft);
-    color: var(--sw-green);
+    background: var(--c-hover);
+    color: var(--c-text);
     font-weight: 700;
   }
 </style>

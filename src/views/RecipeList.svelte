@@ -137,7 +137,7 @@
 
   .tag {
     min-height: 48px;
-    border-color: var(--sw-input-border);
+    border-color: var(--c-border);
     border-radius: 999px;
     background: var(--sw-surface);
     color: var(--sw-ink);
@@ -146,9 +146,9 @@
 
   /* Selected: light gold with brown text, plus a check mark so it does not rely on color alone. */
   .tag.selected {
-    background: var(--sw-gold-soft);
-    border-color: var(--sw-gold-text);
-    color: var(--sw-gold-text);
+    background: var(--sw-dark);
+    border-color: var(--sw-dark);
+    color: var(--sw-on-dark);
     font-weight: 600;
   }
 
@@ -215,7 +215,7 @@
     border: 1px solid var(--sw-divider);
     background: var(--sw-surface);
     box-shadow: var(--sw-shadow);
-    color: var(--sw-green);
+    color: var(--sw-ink);
     font-size: 1.1rem;
   }
 
@@ -258,7 +258,7 @@
 
   .empty {
     margin-top: 2rem;
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   .welcome {

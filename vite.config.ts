@@ -26,9 +26,9 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        // Dark appearance from docs/STIRWISE_DESIGN.md: page background for both.
-        background_color: '#121614',
-        theme_color: '#121614',
+        // "Mittleres Theme" from docs/STIRWISE_DESIGN.md: anthracite bar, greige splash screen.
+        background_color: '#ACA69C',
+        theme_color: '#2C2B28',
         icons: [
           // Brand kit app icons: square and opaque, the mark sits well inside the maskable safe zone.
           { src: 'app-icons/app-icon-192.png', sizes: '192x192', type: 'image/png' },

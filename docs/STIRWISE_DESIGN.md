@@ -20,103 +20,88 @@ Verwendung:
 - Die beiden Sprüche müssen nicht ständig direkt nebeneinander stehen.
 - Englische Markensprüche bestimmen nicht automatisch die Sprache der restlichen Benutzeroberfläche. Dafür die vorhandene Produktsprache und Lokalisierung verwenden.
 
-## 2. Gestalterische Richtung
+## 2. Verbindliche gestalterische Richtung: mittleres Theme
 
-Warm, ruhig, freundlich und praktisch. Natürliche Farben, großzügige Abstände und gut lesbare Inhalte. Rezepte und Essensbilder stehen im Mittelpunkt.
+Der bestätigte Bildentwurf ist die visuelle Referenz: [Stirwise Medium Theme](stirwise-medium-theme.png).
 
-- Helle, warme Flächen als Grundlage.
-- Gold für die wichtigste Aktion und ausgewählte Highlights.
-- Dunkles Grün für Text, Struktur, Links und funktionale Anzeigen.
-- Gold sparsam einsetzen; keine großflächige goldene Benutzeroberfläche.
-- Weiche Ecken und dezente Schatten.
-- Keine dekorativen Farbverläufe, starken Schatten oder unnötigen Animationen im Grunddesign.
-- Das folgende System beschreibt das helle Erscheinungsbild. Ein dunkles Erscheinungsbild muss gesondert ausgearbeitet und geprüft werden.
+![Bestätigter Stirwise-Entwurf](stirwise-medium-theme.png)
 
-## 3. Farbpalette
+Dieses Theme ersetzt das bisherige helle Design mit Offwhite und Kräutergrün. Es liegt bewusst zwischen einem hellen und einem dunklen Erscheinungsbild.
 
-Alle Werte sind sRGB-Hexwerte.
+- Große Flächen in warmem mittlerem Grau und Greige.
+- Rezeptkarten, Suchfelder und Tippflächen in abgestuften Beige- und Steintönen.
+- Navigation und Kochbereich in warmem Anthrazit, mit heller beigefarbener Schrift.
+- Gold als klarer Akzent für Hauptaktionen, Auswahl, aktive Navigation und Timer.
+- Nahezu schwarzer Text auf mittleren und beigen Flächen.
+- Keine großen weißen Flächen und kein durchgehend schwarzer Hintergrund.
+- Grün ist keine allgemeine Akzentfarbe mehr. Gedämpftes Grün bleibt auf kleine semantische Erfolgsmeldungen begrenzt.
+- Weiche Ecken, feine Konturen, dezente warme Schatten, natürliche Essensfotografie.
+- Das generierte Bild ist eine visuelle Referenz. Für die Umsetzung gelten die exakten Farbwerte, Kontrastregeln und responsiven Vorgaben dieser Datei. Leichte Beleuchtungsverläufe im Bild nicht als verpflichtende CSS-Verläufe interpretieren.
+
+### Aufbau entsprechend dem Bild
+
+1. Anthrazitfarbene Kopfzeile mit goldenem Logo, heller Wortmarke, Navigation und goldener Unterstreichung des aktiven Eintrags.
+2. Greigefarbener Hauptbereich mit schwarzer Überschrift, Claim und goldenem Hauptbutton.
+3. Beige Suche und Filterchips; aktiver Filter anthrazit mit beiger Schrift.
+4. Desktop: Rezeptbibliothek links (etwa zwei Drittel), dunkler Kochbereich rechts (etwa ein Drittel).
+5. Unter den Rezepten eine zurückhaltende beigefarbene Hinweisfläche.
+6. Mobil: Bereiche untereinander; keine auf Telefonbreite verkleinerte Desktopansicht. Bedienelemente und Kochschritte müssen vollständig lesbar bleiben.
+
+## 3. Verbindliche Farbpalette
+
+Alle Werte sind sRGB-Hexwerte. Das Markengold bleibt unverändert.
 
 | Rolle | Name | Hexwert | CSS-Variable |
 | --- | --- | --- | --- |
-| Marke, Hauptbuttons | Stirwise Gold | `#F2A93B` | `--sw-gold` |
-| Hauptbutton bei Mausberührung | Dunkleres Gold | `#E69A26` | `--sw-gold-hover` |
-| Hauptbutton beim Drücken | Kräftiges Gold | `#D88A18` | `--sw-gold-active` |
-| Hervorhebungsflächen | Helles Gold | `#FFF0D5` | `--sw-gold-soft` |
-| Text auf goldenen Hervorhebungen | Warmes Braun | `#87530D` | `--sw-gold-text` |
-| Seitenhintergrund | Warmes Offwhite | `#F7F6F0` | `--sw-bg` |
-| Karten und Eingabefelder | Helles Porzellan | `#FFFDF8` | `--sw-surface` |
-| Einstiegsbereich, Logo-Hintergrund | Creme | `#FFF8EB` | `--sw-cream` |
-| Überschriften und Haupttext | Dunkles Waldgrün | `#25352D` | `--sw-ink` |
-| Zusatzinformationen | Gedämpftes Graugrün | `#5F6B62` | `--sw-muted` |
-| Links, Timer, Fortschritt | Kräutergrün | `#315441` | `--sw-green` |
-| Grüne Aktion bei Mausberührung | Dunkleres Kräutergrün | `#254333` | `--sw-green-hover` |
-| Timer- und Nebenaktionsflächen | Helles Grün | `#EAF1E9` | `--sw-green-soft` |
-| Dekorative Trennlinien | Warmes Grau | `#DDDCD2` | `--sw-divider` |
-| Begrenzung von Eingabefeldern | Graugrün | `#7D877B` | `--sw-input-border` |
+| Marke, Hauptbuttons, Timerakzent | Stirwise Gold | `#F2A93B` | `--sw-gold` |
+| Gold bei Mausberührung | Dunkleres Gold | `#E69A26` | `--sw-gold-hover` |
+| Gold beim Drücken | Kräftiges Gold | `#D88A18` | `--sw-gold-active` |
+| Goldene Hinweisflächen | Gedämpftes Sandgold | `#D8BD83` | `--sw-gold-soft` |
+| Goldbezogener Text auf mittleren Flächen | Dunkles Goldbraun | `#55350A` | `--sw-gold-text` |
+| Seitenhintergrund | Mittleres warmes Greige | `#ACA69C` | `--sw-bg` |
+| Karten, Eingabefelder | Warmer Stein | `#C9C1B4` | `--sw-surface` |
+| Erhöhte Flächen, Tippstreifen | Helles Beige | `#DED3C0` | `--sw-surface-raised` |
+| Navigation, Kochbereich | Warmes Anthrazit | `#2C2B28` | `--sw-dark` |
+| Hover auf dunklen Flächen | Helleres Anthrazit | `#3A3833` | `--sw-dark-hover` |
+| Haupttext auf Grau und Beige | Nahezu Schwarz | `#242320` | `--sw-ink` |
+| Zusatztext auf Grau und Beige | Dunkles Taupe | `#403C36` | `--sw-muted` |
+| Haupttext auf Anthrazit | Helles Warmbeige | `#EDE2D0` | `--sw-on-dark` |
+| Zusatztext auf Anthrazit | Gedämpftes Beige | `#C9BEAC` | `--sw-on-dark-muted` |
+| Dekorative Trennlinien | Mittleres Taupe | `#968D7F` | `--sw-divider` |
+| Eingabefeldkontur, Buttonkontur auf Greige | Dunkles Taupe | `#514C44` | `--sw-input-border` |
+| Konturen auf Anthrazit | Helles Taupe | `#B3A58F` | `--sw-dark-border` |
+| Inaktive Timerspur auf Anthrazit | Dunkles Steingrau | `#5E584F` | `--sw-track` |
 
 ### Statusfarben
 
-| Status | Text und Icon | Hintergrund |
+Statusfarben nur punktuell einsetzen; sie ersetzen nicht die neutrale Markenpalette.
+
+| Status | Text/Icon auf zugehöriger Fläche | Hintergrund |
 | --- | --- | --- |
-| Erfolg | `#2F6849` | `#EAF3EC` |
-| Hinweis | `#315D78` | `#EAF1F7` |
-| Warnung | `#87530D` | `#FFF0D5` |
-| Fehler | `#AD3831` | `#FBEDEA` |
+| Erfolg | `#344536` | `#C1C7B5` |
+| Hinweis | `#343C43` | `#CBC5BA` |
+| Warnung | `#55350A` | `#D8BD83` |
+| Fehler | `#6F201D` | `#D7B5A9` |
 
-Status immer zusätzlich durch Text oder ein Symbol vermitteln. Goldene Markenaktionen und Warnungen durch Beschriftung, Symbol und Kontext unterscheiden.
-
-### Dunkles Erscheinungsbild (in der App verwendet)
-
-Die Stirwise-App nutzt das dunkle Erscheinungsbild. Es übernimmt die Rollen der hellen Palette; die Werte sind für dunkle Flächen abgeleitet. Die CSS-Variablen behalten ihre Namen, damit Komponenten nach Rolle statt nach Farbwert gestaltet werden. Kontraste wie oben berechnet.
-
-| Rolle | Hexwert | CSS-Variable | Kontrast |
-| --- | --- | --- | --- |
-| Marke, Hauptbuttons | `#F2A93B` | `--sw-gold` | 9,1:1 auf Hintergrund |
-| Hauptbutton bei Mausberührung | `#F5B65A` | `--sw-gold-hover` | |
-| Hauptbutton beim Drücken, Kontur goldener Buttons | `#D88A18` | `--sw-gold-active`, `--sw-gold-border` | |
-| Schrift auf Gold | `#25352D` | `--sw-on-gold` | 6,5:1 auf Gold, 4,7:1 auf Aktivgold |
-| Hervorhebungsflächen | `#3A2A10` | `--sw-gold-soft` | |
-| Text auf goldenen Hervorhebungen, Zutaten im Schritt | `#F2C27A` | `--sw-gold-text` | 8,4:1 auf Hervorhebung |
-| Seitenhintergrund | `#121614` | `--sw-bg` | |
-| Karten, Leisten, Eingabefelder | `#1D2320` | `--sw-surface` | |
-| Tipps, Bildplatzhalter | `#211E17` | `--sw-cream` | |
-| Überschriften und Haupttext | `#F2F0E8` | `--sw-ink` | 16:1 auf Hintergrund |
-| Zusatzinformationen | `#A9B3AA` | `--sw-muted` | 8,4:1 auf Hintergrund |
-| Links, Timer, Fortschritt, Nebenbuttons | `#8CC4A0` | `--sw-green` | 9,1:1 auf Hintergrund |
-| Grüne Aktion bei Mausberührung | `#A6D4B5` | `--sw-green-hover` | |
-| Timer- und Nebenaktionsflächen | `#1E3328` | `--sw-green-soft` | Grün darauf 6,8:1 |
-| Dekorative Trennlinien | `#343C37` | `--sw-divider` | |
-| Begrenzung von Eingabefeldern | `#7D877B` | `--sw-input-border` | 4,3:1 auf Karte |
-| Deaktiviert: Fläche, Text, Kontur | `#2A302C`, `#8A948B`, `#4A534D` | `--sw-disabled-*` | |
-
-| Status | Text und Icon | Hintergrund |
-| --- | --- | --- |
-| Erfolg | `#7CC495` | `#1A2E22` |
-| Hinweis | `#8BBBD9` | `#182A36` |
-| Warnung | `#F2C27A` | `#3A2A10` |
-| Fehler | `#FF8A80` | `#3A1D1B` |
-
-Destruktive Buttons bleiben weiße Schrift auf `#AD3831` (Hover `#932F29`, 6,2:1), Variablen `--sw-error-fill` und `--sw-error-fill-hover`. Schatten: `0 4px 20px rgb(0 0 0 / 30%)`, erhöht `0 8px 28px rgb(0 0 0 / 45%)`. Browserleiste und Startbild (`theme-color`, Manifest) verwenden den Seitenhintergrund `#121614`.
-
-Abweichend vom hellen Erscheinungsbild: Gold ist auf dunklem Grund auch für Text kontraststark, bleibt aber der Hauptaktion und Hervorhebungen vorbehalten. Grün übernimmt Text-Rollen in der hellen Variante `#8CC4A0`. Goldene Buttons erhalten eine Kontur in `#D88A18` statt Braun.
+Fehlertext direkt auf Anthrazit erhält `#FFB8AE`. Status immer zusätzlich durch Text oder ein Symbol vermitteln. Goldene Markenaktionen und Warnungen durch Beschriftung, Symbol und Kontext unterscheiden.
 
 ## 4. Kontrast und Zugänglichkeit
 
-- Goldene Hauptbuttons erhalten dunkelgrüne Schrift (`#25352D`), keine weiße Schrift.
-- Dunkelgrün auf Markengold erreicht etwa **6,47:1**. Weiß auf Markengold erreicht nur etwa **2:1** und reicht für normalen Text nicht aus.
-- Die dunkle Schrift erreicht auf den vorgesehenen goldenen Hover- und Aktivfarben etwa **5,54:1** bzw. **4,66:1**.
-- Weiß auf Kräutergrün erreicht etwa **8,48:1**.
-- Graugrüner Zusatztext (`#5F6B62`) auf dem Seitenhintergrund erreicht etwa **5,15:1**.
-- Kontraste wurden anhand der sRGB-Werte und der relativen Leuchtdichte berechnet. Die vollständige Oberfläche muss nach der Umsetzung zusätzlich geprüft werden.
-- Gold nicht für kleine Texte oder alleinstehende funktionale Icons auf hellem Hintergrund verwenden. Dafür Dunkelgrün, Kräutergrün oder Braun verwenden.
-- Goldene Buttons erhalten eine feine braune Kontur, damit ihre Begrenzung auf hellen Flächen deutlich sichtbar ist.
-- Dezente Trennlinien sind dekorativ. Eingabefelder benötigen die kräftigere Begrenzungsfarbe `#7D877B`.
-- Tastaturfokus: 3 px starke grüne Umrandung mit 3 px Abstand. In allen konkreten Komponenten sichtbar halten.
+- Goldene Buttons verwenden fast schwarze Schrift (`#242320`), keine weiße Schrift.
+- Kontrast Schwarz auf Markengold: etwa **7,87:1**; auf Gold-Hover **6,75:1**, auf Gold-Aktiv **5,66:1**.
+- Gold auf Anthrazit: etwa **7,09:1**. Dort eignet es sich für Timer, aktive Navigation und kurze Hervorhebungen.
+- Helles Warmbeige auf Anthrazit: etwa **11,05:1**; gedämpftes Beige auf Anthrazit etwa **7,72:1**.
+- Haupttext auf Greige: etwa **6,50:1**. Zusatztext auf Greige etwa **4,53:1** und auf Karten etwa **6,14:1**. Textfarben nicht zusätzlich durch reduzierte Deckkraft abschwächen.
+- Gold ist auf Beige und Greige für kleine Texte oder alleinige funktionale Icons nicht ausreichend kontrastreich. Dort dunkle Text-/Iconfarben verwenden.
+- Goldene Auswahlkonturen auf beigen Karten durch eine dunkle Kontur und zusätzliche Auswahlkennzeichnung ergänzen. Eine goldene Linie allein reicht nicht.
+- Eingabefeldkontur auf Greige: etwa **3,52:1**, auf Kartenflächen stärker. Dekorative Trennlinien nicht als einzige Begrenzung von Formularfeldern verwenden.
+- Die goldene Timerspur auf `#5E584F` erreicht etwa **3,52:1**; die digitale Restzeit und eine Zustandsbeschriftung bleiben zusätzlich sichtbar.
+- Fokus auf mittleren/beigen Flächen: 3 px Anthrazit mit 3 px Abstand. Fokus im dunklen Bereich: 3 px Gold mit 3 px Abstand. Für goldene Bedienelemente im dunklen Bereich eine zweifarbige Fokusmarkierung aus Anthrazit und Gold verwenden.
 - Buttons und Eingabefelder mindestens 48 px hoch; interaktive Filterchips mindestens 44 px.
-- Eingaben erhalten sichtbare Beschriftungen. Platzhalter ersetzen keine Beschriftung.
-- Icon-Buttons erhalten einen zugänglichen Namen.
+- Sichtbare Labels, zugängliche Namen für Icon-Buttons und verständliche Formularfehler vorsehen.
 - Auswahl, Fehler, aktive Navigation und Fortschritt nicht ausschließlich durch Farbe vermitteln.
 - Reduzierte Bewegung über `prefers-reduced-motion` berücksichtigen.
+- Die Kontraste sind für die exakten sRGB-Werte berechnet. Das Bild ist keine bestandene Zugänglichkeitsprüfung; die gerenderte Oberfläche zusätzlich prüfen.
 
 ## 5. Typografie
 
@@ -156,73 +141,77 @@ Unter Windows wird dadurch in der Regel Segoe UI verwendet. Keine zusätzliche S
 - Button- und Eingabefeldradius: **12 px**.
 - Kartenradius: **20 px**.
 - Kleine Kennzeichnungen und Filterchips: vollständig abgerundete Enden.
-- Standard-Schatten: `0 4px 20px rgb(37 53 45 / 6%)`.
-- Erhöhter Schatten für interaktive Karten: `0 8px 28px rgb(37 53 45 / 10%)`.
+- Standard-Schatten: `0 4px 20px rgb(36 35 32 / 10%)`.
+- Erhöhter Schatten für interaktive Karten: `0 8px 28px rgb(36 35 32 / 16%)`.
 - Zurückhaltende Zustandswechsel: etwa **160 ms**.
 
 ## 7. Komponenten
 
 ### Hauptbutton
 
-- Hintergrund: `#F2A93B`.
-- Schrift: `#25352D`, halbfett.
-- Kontur: 1 px `#87530D`.
-- Hover: Hintergrund `#E69A26`.
-- Gedrückt: Hintergrund `#D88A18`.
+- Gold `#F2A93B`, fast schwarze halbfette Schrift `#242320`.
+- Auf mittleren und beigen Flächen: dunkle Kontur `#514C44`.
+- Auf Anthrazit: Gold hebt sich bereits deutlich ab; dezente goldene Kontur.
+- Hover `#E69A26`, gedrückt `#D88A18`.
 - Mindestens 48 px hoch; Innenabstand etwa 12 px vertikal und 20 px horizontal.
-- Beispiele: „Kochen starten“, „Rezept speichern“.
-- Pro Handlungskontext eine klar erkennbare Hauptaktion.
+- Pro Handlungskontext eine klar erkennbare Hauptaktion, z. B. „Rezept hinzufügen“ oder „Nächster Schritt“.
 
-### Nebenbutton
+### Nebenbutton und weitere Zustände
 
-- Transparenter Hintergrund.
-- Grüne Schrift und grüne Kontur (`#315441`).
-- Bei Mausberührung hellgrüner Hintergrund (`#EAF1E9`).
+- Auf Grau/Beige: transparenter Hintergrund, fast schwarze Schrift, dunkle Kontur; bei Hover hellere beigefarbene Fläche.
+- Auf Anthrazit: transparente Fläche, helle beigefarbene Schrift und Kontur; bei Hover `#3A3833`.
+- Zusätzliche dunkle Buttonvariante: Anthrazit mit heller beigefarbener Schrift.
+- Destruktive Aktion: dunkles Rot `#6F201D` mit heller Schrift; Hover `#591A17`.
+- Deaktiviert auf Grau/Beige: Fläche `#B6AFA2`, Text `#514C44`, Kontur `#514C44`.
+- Deaktiviert auf Anthrazit: Fläche `#3A3833`, Text `#C9BEAC`, Kontur `#B3A58F`.
+- Deaktivierte Aktionen tatsächlich gegen Auslösung sperren; `aria-disabled` allein genügt nicht.
 
-### Weitere Buttonzustände
+### Navigation und Filter
 
-- Grüne Variante: weißer Text auf `#315441`; Hover `#254333`.
-- Destruktive Aktion: weißer Text auf `#AD3831`; Hover `#932F29`.
-- Deaktiviert: Hintergrund `#E6E7DF`, Text `#5F6B62`, Kontur `#7D877B`.
-- Deaktivierte Aktionen tatsächlich gegen Auslösung sperren. `aria-disabled` allein verhindert die Ausführung nicht.
-
-### Navigation
-
-- Aktiver Eintrag: hellgoldene Fläche, brauner Text, halbfett oder fett.
-- Zusätzlich unterstreichen oder anderweitig sichtbar markieren.
-- Aktuelle Seite semantisch mit `aria-current="page"` kennzeichnen.
+- Kopfzeile anthrazit; Wortmarke und Navigation hellbeige.
+- Aktuelle Seite: goldene Unterstreichung, optional goldener Text; zusätzlich `aria-current="page"`.
+- Filter in Stein/Beige mit dunkler Schrift.
+- Ausgewählter Filter: Anthrazit, helle Schrift und sichtbare Auswahlkennzeichnung; Zustand beispielsweise mit `aria-pressed` mitteilen.
 
 ### Rezeptkarten
 
-- Porzellanfarbene Fläche mit dezenter grauer Kontur und weichem Schatten.
-- Bildformat vorzugsweise **4:3**, mit `object-fit: cover`.
-- Titel deutlich, Metadaten wie Dauer oder Portionen in Graugrün.
-- Kategorien und kleine Kennzeichnungen als hellgoldene Chips mit brauner Schrift.
+- Steinfarbene Karten mit warmer Kontur, weichem Schatten und 20 px Radius.
+- Bildformat vorzugsweise 4:3 mit `object-fit: cover`.
+- Titel fast schwarz; Dauer, Portionen und Zusatzinformationen dunkles Taupe.
+- Auswahl durch goldene Außenmarkierung plus dunkle Kontur und Häkchen oder eindeutige Beschriftung zeigen.
+- Keine weißen Kartenflächen. Kleine Kennzeichnungen beige oder gedämpft goldfarben.
 - Interaktive Karten erhalten einen sichtbaren Tastaturfokus.
 
 ### Formulare
 
-- Porzellanfarbene Eingabefläche mit graugrüner Kontur.
-- Dunkle Eingabeschrift, graugrüne Platzhalter.
-- Labels oberhalb des Felds; Hilfstexte darunter.
-- Fehler durch kräftigere rote Kontur und verständliche Fehlermeldung anzeigen; semantisch mit dem Feld verknüpfen.
-- Fokus sichtbar grün umranden.
+- Steinfarbene Eingabefläche mit dunkler Taupekontur.
+- Fast schwarze Eingabeschrift und ausreichend dunkle Platzhalter.
+- Labels oberhalb, Hilfstexte darunter.
+- Fehler mit kräftiger roter Kontur und verständlichem Text anzeigen; semantisch mit dem Feld verknüpfen.
+- Formulare im dunklen Bereich erhalten dunkle Flächen, helle Schrift und helle Konturen; Fehlertext dort hellrot.
 
-### Kochmodus
+### Kochmodus und Timer
 
-- Ein Arbeitsschritt steht im Mittelpunkt der Ansicht.
-- Schritte klar nummerieren; beispielsweise „Schritt 3 von 8“ anzeigen.
-- Anweisungen in 18–20 px mit großzügigem Zeilenabstand.
-- Zutatenmengen und Zeiten fett hervorheben.
-- Timer auf hellgrüner Fläche, mit grüner Kontur und großen dunkelgrünen Ziffern.
-- Fortschrittsbalken grün auf einer hellen neutralen Spur; aktuellen Wert auch zugänglich beschriften.
-- Gold für die nächste wichtige Aktion verwenden.
-- Timerzustände wie laufend, pausiert und abgelaufen durch Text oder Symbole unterscheiden.
-- Animationen zurückhaltend halten; keine ständig blinkenden Timer.
+- Im Desktoplayout ein anthrazitfarbenes Panel neben der Rezeptbibliothek, mit heller beigefarbener Schrift.
+- Ein Arbeitsschritt steht im Mittelpunkt. Aktuellen Schritt klar benennen, z. B. „Schritt 3 von 6“.
+- Anweisungen in 18–20 px mit großzügigem Zeilenabstand. Mengen und Zeiten fett hervorheben.
+- Goldene kurze Überschrift oder Kennzeichnung für den Kochbereich.
+- Timer direkt auf Anthrazit; große hellbeige Ziffern mit `tabular-nums`.
+- Kreisförmiger Timer: goldener Fortschritt auf dunkler Steingrauspur `#5E584F`.
+- Pause als klar umrandeter Icon-Button mit zugänglichem Namen.
+- „Nächster Schritt“ als breiter goldener Hauptbutton.
+- Schrittanzeige: Gold für erledigte/aktuelle Positionen, helle Konturen für kommende Schritte. Aktuellen Schritt zusätzlich durch Ring und Beschriftung unterscheiden.
+- Lineare Fortschrittsbalken ebenfalls Gold auf dunkler Steingrauspur; im dunklen Panel platzieren.
+- Zustände laufend, pausiert und abgelaufen durch Text oder Symbol vermitteln; keine ständig blinkende Anzeige.
+
+### Tippfläche
+
+- Helles Beige `#DED3C0`, dunkle Schrift, kurze klare Aussage.
+- Funktionales Hinweissymbol dunkel; Gold kann ergänzend dekorativ eingesetzt werden.
 
 ## 8. Icons und Bilder
 
-- Funktionale Icons: einfache, abgerundete Linien, meist dunkelgrün.
+- Funktionale Icons: einfache, abgerundete Linien, auf Grau/Beige fast schwarz und auf Anthrazit hellbeige.
 - Vorhandene Iconbibliothek des Projekts verwenden und deren Strichstärke konsistent halten.
 - Funktionale Icons nicht mit dem Stirwise-Markensymbol verwechseln.
 - Fotografie: natürliches Essen, warmes Licht, glaubwürdige Zutaten und Zubereitung.
@@ -236,17 +225,18 @@ Das freigegebene Logo ist ein kräftiges S mit integriertem Kochlöffel. Die ver
 - Vorhandene Logo-Dateien verwenden; das Symbol nicht neu zeichnen oder generieren.
 - Seitenverhältnis beibehalten, nicht strecken oder stauchen.
 - Für die Webseite bevorzugt SVG verwenden.
-- Auf hellen Flächen darf das Markenlogo goldfarben erscheinen. Für funktionale Bedienelemente gelten die Kontrastregeln aus Abschnitt 4.
+- Das goldene Logo bevorzugt auf Anthrazit einsetzen, wie in der bestätigten Kopfzeile. Für funktionale Bedienelemente gelten die Kontrastregeln aus Abschnitt 4.
 - SVG-Pfade wurden aus dem freigegebenen PNG bereinigt und vektorisiert. Minimale Konturabweichungen durch die Glättung sind möglich.
 - Die `currentColor`-Variante ist für einfarbige Darstellungen innerhalb der Anwendung vorgesehen.
-- App-Icons haben einen deckenden cremefarbenen Hintergrund. Ecken nicht vorab abrunden; die Plattform übernimmt die Maskierung.
+- Die bereits gelieferten App-Icons behalten ihren deckenden cremefarbenen Hintergrund. Diese Theme-Anpassung ändert keine Logo- oder Icondateien. Ecken nicht vorab abrunden; die Plattform übernimmt die Maskierung.
 - Bei 16 px bleibt vor allem das S erkennbar. Ab 32 px tritt auch der Kochlöffel deutlicher hervor.
 
 Die folgenden Pfade sind relativ zu dieser Markdown-Datei und beschreiben den bereitgestellten Exportordner, nicht die endgültige Struktur des App-Projekts:
 
 | Datei oder Verzeichnis | Inhalt |
 | --- | --- |
-| `stirwise-web-design.css` | Designvariablen und grundlegende Komponentenstile |
+| `stirwise-web-design.css` | Aktualisierte Variablen und Komponenten für das mittlere Theme |
+| `stirwise-medium-theme.png` | Bestätigte visuelle Referenz des mittleren Themes |
 | `stirwise-brand-kit.zip` | Komplettes Logo- und Iconpaket |
 | `stirwise-brand-kit/stirwise-logo.svg` | Skalierbares Logo mit echten Vektorpfaden |
 | `stirwise-brand-kit/in-app/stirwise-currentcolor.svg` | SVG, das die aktuelle Textfarbe übernimmt |
@@ -270,7 +260,7 @@ Die Assets zunächst in das öffentliche Asset-Verzeichnis des tatsächlichen Pr
 <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/app-icons/app-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#F2A93B">
+<meta name="theme-color" content="#2C2B28">
 ```
 
 ## 10. Hinweise für die Umsetzung
@@ -278,10 +268,11 @@ Die Assets zunächst in das öffentliche Asset-Verzeichnis des tatsächlichen Pr
 1. Vorhandenes Framework, Komponenten und Projektkonventionen prüfen.
 2. Die Farb- und Größenwerte zentral als Designvariablen anlegen. Die beiliegende CSS-Datei kann als Ausgangsbasis dienen.
 3. Die CSS-Datei enthält globale Grundstile sowie Klassen mit dem Präfix `sw-`. Bei der Integration globale Regeln mit dem vorhandenen Stylesystem abstimmen, um unbeabsichtigte Änderungen zu vermeiden.
-4. Logo und Icons in die Asset-Struktur des Projekts übernehmen; Manifest- und HTML-Pfade anpassen.
+4. Logo, Icons und Referenzbild in die geeignete Projektstruktur übernehmen; Manifest- und HTML-Pfade anpassen. Das bestehende Manifest bei der Integration für das mittlere Theme auf `theme_color: "#2C2B28"` und `background_color: "#ACA69C"` setzen. Das exportierte Markenpaket enthält noch die früheren Startwerte.
 5. Markenclaim und ergänzende Beschreibung passend zum jeweiligen Kontext einsetzen.
 6. Ansichten auf kleinen und großen Bildschirmen prüfen; horizontales Überlaufen vermeiden.
 7. Tastaturbedienung, Fokus, Beschriftungen, Formularfehler und Kontraste in der fertigen Oberfläche prüfen.
-8. Die vorhandenen Designvorgaben konsistent umsetzen. Zusätzliche Markenfarben oder neue Logoformen nur bei ausdrücklichem Änderungswunsch einführen.
+8. Die bestätigte Bildreferenz bei der Umsetzung danebenlegen und insbesondere die mittlere Grundhelligkeit, die dunklen Bereiche und die Goldakzente vergleichen.
+9. Die vorhandenen Designvorgaben konsistent umsetzen. Zusätzliche Markenfarben oder neue Logoformen nur bei ausdrücklichem Änderungswunsch einführen.
 
 Das Designsystem und die CSS-Datei sind Umsetzungsvorgaben und ein Ausgangspunkt. Sie ersetzen keine Prüfung der tatsächlich gerenderten Anwendung.

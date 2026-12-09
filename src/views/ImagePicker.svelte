@@ -256,6 +256,7 @@
 
   .preview.new {
     border-color: var(--sw-gold);
+    box-shadow: 0 0 0 2px var(--sw-ink);
   }
 
   .controls {
@@ -277,7 +278,7 @@
   label {
     display: block;
     margin: 1rem 0 0;
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   .notice {
@@ -297,15 +298,15 @@
     align-items: center;
     min-height: 48px;
     padding: 0 1rem;
-    border: 2px solid var(--sw-green);
+    border: 2px solid var(--c-border);
     border-radius: 12px;
-    color: var(--sw-green);
+    color: var(--c-text);
     font-weight: 600;
     text-decoration: none;
   }
 
   .button:hover {
-    background: var(--sw-green-soft);
+    background: var(--c-hover);
   }
 
   .hits {

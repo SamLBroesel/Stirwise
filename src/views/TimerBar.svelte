@@ -30,7 +30,7 @@
 </script>
 
 {#if timers.list.length > 0 || timers.ringing}
-  <div class="timer-bar" class:large>
+  <div class="timer-bar sw-dark" class:large>
     {#if timers.ringing}
       <button class="alarm-off" onclick={() => timers.silence()}>Alarm aus</button>
     {/if}
@@ -73,23 +73,27 @@
     gap: 0.5rem;
     overflow-x: auto;
     padding: 0.5rem 1rem;
-    background: var(--sw-surface);
-    border-bottom: 1px solid var(--sw-divider);
+    background: var(--sw-dark);
+    border-bottom: 1px solid var(--c-divider);
   }
 
   .timer-chip {
     flex: none;
     display: flex;
     align-items: stretch;
-    border: 2px solid var(--sw-green);
+    border: 2px solid var(--c-border);
     border-radius: 12px;
-    background: var(--sw-green-soft);
+    background: var(--c-field);
     overflow: hidden;
   }
 
   .timer-chip.expired {
-    border-color: var(--sw-warning);
-    background: var(--sw-warning-bg);
+    border-color: var(--sw-gold);
+    background: var(--sw-gold-soft);
+    --c-text: var(--sw-ink);
+    --c-muted: var(--sw-muted);
+    --c-border: var(--sw-input-border);
+    --c-focus: var(--sw-dark);
   }
 
   .timer-chip button {
@@ -97,7 +101,7 @@
     border-radius: 0;
     background: transparent;
     min-height: 48px;
-    color: var(--sw-ink);
+    color: var(--c-text);
   }
 
   .timer-chip button:hover:not(:disabled) {
@@ -122,7 +126,7 @@
 
   .step {
     font-weight: 400;
-    color: var(--sw-muted);
+    color: var(--c-muted);
     font-size: 0.85em;
   }
 
@@ -133,11 +137,11 @@
   }
 
   .paused .time {
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   .expired .time {
-    color: var(--sw-warning);
+    color: var(--c-text);
     font-weight: 700;
   }
 
@@ -147,8 +151,8 @@
     justify-content: center;
     min-width: 52px;
     padding: 0 0.6rem;
-    border-left: 1px solid var(--sw-green) !important;
-    color: var(--sw-green) !important;
+    border-left: 1px solid var(--c-border) !important;
+    color: var(--c-text) !important;
     font-size: 0.85em;
   }
 
@@ -156,8 +160,8 @@
     flex: none;
     min-height: 48px;
     padding: 0 1.5rem;
-    background: var(--sw-error-fill);
-    border-color: var(--sw-error-fill);
+    background: var(--sw-danger);
+    border-color: var(--sw-danger);
     color: var(--sw-on-dark);
     font-weight: 700;
   }

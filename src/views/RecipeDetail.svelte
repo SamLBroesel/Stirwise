@@ -30,7 +30,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--sw-green);
+    color: var(--c-text);
     text-decoration: none;
   }
 
@@ -50,9 +50,9 @@
     margin: 1rem 0.75rem 0 0;
     padding: 0 1.5rem;
     border-radius: 12px;
-    border: 2px solid var(--sw-gold-border);
+    border: 2px solid var(--c-primary-border);
     background: var(--sw-gold);
-    color: var(--sw-on-gold);
+    color: var(--sw-ink);
     font-size: 1.2rem;
     font-weight: 600;
     text-decoration: none;
@@ -65,8 +65,8 @@
     margin: 1rem 0 0;
     padding: 0 1.25rem;
     border-radius: 12px;
-    border: 2px solid var(--sw-green);
-    color: var(--sw-green);
+    border: 2px solid var(--c-border);
+    color: var(--c-text);
     font-weight: 600;
     text-decoration: none;
   }
@@ -76,6 +76,6 @@
   }
 
   .edit:hover {
-    background: var(--sw-green-soft);
+    background: var(--c-hover);
   }
 </style>

@@ -1,44 +1,65 @@
 /*
- * Colors follow docs/STIRWISE_DESIGN.md, dark appearance (section "Dunkles Erscheinungsbild").
- * Components use only these --sw-* tokens, no hex values of their own.
- * The token names keep the roles of the design guide: --sw-ink is the main text color,
- * --sw-green links, timers and progress, --sw-gold the primary action.
+ * Colors follow docs/STIRWISE_DESIGN.md ("mittleres Theme"): warm greige areas with stone and beige
+ * surfaces, warm anthracite for the header and the cooking mode, gold as the accent.
+ *
+ * Two layers of tokens:
+ * - --sw-*: the palette from the design guide. Use for fixed roles (gold button, tip box, status).
+ * - --c-*: colors for the area a component sits in. Default is the greige area; inside an element with
+ *   the class .sw-dark (anthracite) they switch to the dark values. Text, borders, fields, focus and
+ *   secondary buttons use these, so the same component works in both areas.
+ * Components use only these tokens, no hex values of their own.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+
+  /* Palette */
   --sw-gold: #f2a93b;
-  --sw-gold-hover: #f5b65a;
+  --sw-gold-hover: #e69a26;
   --sw-gold-active: #d88a18;
-  --sw-gold-border: #d88a18;
-  --sw-on-gold: #25352d;
-  --sw-gold-soft: #3a2a10;
-  --sw-gold-text: #f2c27a;
-  --sw-bg: #121614;
-  --sw-surface: #1d2320;
-  --sw-cream: #211e17;
-  --sw-ink: #f2f0e8;
-  --sw-muted: #a9b3aa;
-  --sw-green: #8cc4a0;
-  --sw-green-hover: #a6d4b5;
-  --sw-green-soft: #1e3328;
-  --sw-divider: #343c37;
-  --sw-input-border: #7d877b;
-  --sw-on-dark: #ffffff;
-  --sw-success: #7cc495;
-  --sw-success-bg: #1a2e22;
-  --sw-info: #8bbbd9;
-  --sw-info-bg: #182a36;
-  --sw-warning: #f2c27a;
-  --sw-warning-bg: #3a2a10;
-  --sw-error: #ff8a80;
-  --sw-error-bg: #3a1d1b;
-  --sw-error-fill: #ad3831;
-  --sw-error-fill-hover: #932f29;
-  --sw-disabled-bg: #2a302c;
-  --sw-disabled-text: #8a948b;
-  --sw-disabled-border: #4a534d;
-  --sw-shadow: 0 4px 20px rgb(0 0 0 / 30%);
-  --sw-shadow-raised: 0 8px 28px rgb(0 0 0 / 45%);
+  --sw-gold-soft: #d8bd83;
+  --sw-gold-text: #55350a;
+  --sw-bg: #aca69c;
+  --sw-surface: #c9c1b4;
+  --sw-surface-raised: #ded3c0;
+  --sw-dark: #2c2b28;
+  --sw-dark-hover: #3a3833;
+  --sw-ink: #242320;
+  --sw-muted: #403c36;
+  --sw-on-dark: #ede2d0;
+  --sw-on-dark-muted: #c9beac;
+  --sw-divider: #968d7f;
+  --sw-input-border: #514c44;
+  --sw-dark-border: #b3a58f;
+  --sw-track: #5e584f;
+  --sw-success: #344536;
+  --sw-success-bg: #c1c7b5;
+  --sw-info: #343c43;
+  --sw-info-bg: #cbc5ba;
+  --sw-warning: #55350a;
+  --sw-warning-bg: #d8bd83;
+  --sw-error: #6f201d;
+  --sw-error-bg: #d7b5a9;
+  --sw-error-on-dark: #ffb8ae;
+  --sw-danger: #6f201d;
+  --sw-danger-hover: #591a17;
+  --sw-shadow: 0 4px 20px rgb(36 35 32 / 10%);
+  --sw-shadow-raised: 0 8px 28px rgb(36 35 32 / 16%);
+
+  /* Area colors: greige / beige area */
+  --c-text: var(--sw-ink);
+  --c-muted: var(--sw-muted);
+  --c-field: var(--sw-surface);
+  --c-hover: var(--sw-surface-raised);
+  --c-border: var(--sw-input-border);
+  --c-divider: var(--sw-divider);
+  --c-focus: var(--sw-dark);
+  --c-highlight: var(--sw-gold-text);
+  --c-error: var(--sw-error);
+  --c-primary-border: var(--sw-input-border);
+  --c-disabled-bg: #b6afa2;
+  --c-disabled-text: #514c44;
+  --c-disabled-border: #514c44;
+
   font-family:
     system-ui,
     -apple-system,
@@ -48,7 +69,26 @@
   font-size: 20px;
   line-height: 1.4;
   background: var(--sw-bg);
-  color: var(--sw-ink);
+  color: var(--c-text);
+}
+
+/* Anthracite area: header, timer bar, cooking mode. */
+.sw-dark {
+  --c-text: var(--sw-on-dark);
+  --c-muted: var(--sw-on-dark-muted);
+  --c-field: var(--sw-dark-hover);
+  --c-hover: var(--sw-dark-hover);
+  --c-border: var(--sw-dark-border);
+  --c-divider: var(--sw-track);
+  --c-focus: var(--sw-gold);
+  --c-highlight: var(--sw-gold);
+  --c-error: var(--sw-error-on-dark);
+  --c-primary-border: var(--sw-gold);
+  --c-disabled-bg: var(--sw-dark-hover);
+  --c-disabled-text: var(--sw-on-dark-muted);
+  --c-disabled-border: var(--sw-dark-border);
+  background: var(--sw-dark);
+  color: var(--c-text);
 }
 
 * {
@@ -76,22 +116,20 @@ select {
   min-width: 0;
   min-height: 56px;
   border-radius: 12px;
-  border: 2px solid var(--sw-input-border);
-  background: var(--sw-surface);
-  color: var(--sw-ink);
+  border: 2px solid var(--c-border);
+  background: var(--c-field);
+  color: var(--c-text);
   padding: 0 1rem;
 }
 
 ::placeholder {
-  color: var(--sw-muted);
+  color: var(--c-muted);
 }
 
-/* Secondary button: green text and outline, light green on hover. */
+/* Secondary button: transparent with text-colored outline. */
 button {
   cursor: pointer;
-  border-color: var(--sw-green);
   background: transparent;
-  color: var(--sw-green);
   font-weight: 600;
   transition:
     background-color 160ms,
@@ -99,14 +137,14 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--sw-green-soft);
+  background: var(--c-hover);
 }
 
-/* Primary button: gold with dark text and a thin brown outline, never white text on gold. */
+/* Primary button: gold with near-black text, never white text on gold. */
 button.primary {
   background: var(--sw-gold);
-  border-color: var(--sw-gold-border);
-  color: var(--sw-on-gold);
+  border-color: var(--c-primary-border);
+  color: var(--sw-ink);
 }
 
 button.primary:hover:not(:disabled) {
@@ -117,36 +155,38 @@ button.primary:active:not(:disabled) {
   background: var(--sw-gold-active);
 }
 
-/* Destructive action: white on red. */
+/* Destructive action: dark red with light text. */
 button.danger {
-  background: var(--sw-error-fill);
-  border-color: var(--sw-error-fill);
+  background: var(--sw-danger);
+  border-color: var(--sw-danger);
   color: var(--sw-on-dark);
 }
 
 button.danger:hover:not(:disabled) {
-  background: var(--sw-error-fill-hover);
-  border-color: var(--sw-error-fill-hover);
+  background: var(--sw-danger-hover);
+  border-color: var(--sw-danger-hover);
 }
 
 button:disabled {
-  background: var(--sw-disabled-bg);
-  border-color: var(--sw-disabled-border);
-  color: var(--sw-disabled-text);
+  background: var(--c-disabled-bg);
+  border-color: var(--c-disabled-border);
+  color: var(--c-disabled-text);
   cursor: default;
 }
 
 a {
-  color: var(--sw-green);
-}
-
-a:hover {
-  color: var(--sw-green-hover);
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--sw-green);
+  outline: 3px solid var(--c-focus);
   outline-offset: 3px;
+}
+
+/* Gold controls on anthracite: two-colored focus ring, so it stands out from the gold. */
+.sw-dark .primary:focus-visible {
+  outline-color: var(--sw-gold);
+  box-shadow: 0 0 0 3px var(--sw-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,8 +200,8 @@ a:hover {
 
 pre {
   white-space: pre-wrap;
-  background: var(--sw-surface);
-  border: 1px solid var(--sw-divider);
+  background: var(--c-field);
+  border: 1px solid var(--c-divider);
   padding: 1rem;
   border-radius: 12px;
   font-size: 0.8rem;
@@ -170,9 +210,9 @@ pre {
 }
 
 .error {
-  color: var(--sw-error);
+  color: var(--c-error);
 }
 
 .muted {
-  color: var(--sw-muted);
+  color: var(--c-muted);
 }

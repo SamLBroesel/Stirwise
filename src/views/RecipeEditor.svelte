@@ -26,16 +26,16 @@
   label {
     display: block;
     margin-bottom: 0.4rem;
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   textarea {
     width: 100%;
     padding: 0.75rem;
     border-radius: 12px;
-    border: 2px solid var(--sw-input-border);
-    background: var(--sw-surface);
-    color: var(--sw-ink);
+    border: 2px solid var(--c-border);
+    background: var(--c-field);
+    color: var(--c-text);
     resize: vertical;
     font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
     /* At least 16 px, otherwise mobile browsers zoom in when the field gets focus. */
@@ -59,6 +59,6 @@
     min-width: 0;
     padding: 0 1rem 1rem;
     border-radius: 12px;
-    border: 2px dashed var(--sw-divider);
+    border: 2px dashed var(--c-divider);
   }
 </style>

@@ -212,7 +212,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--sw-green);
+    color: var(--c-text);
     text-decoration: none;
   }
 
@@ -223,7 +223,7 @@
   label {
     display: block;
     margin: 1rem 0 0.4rem;
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   .row {
@@ -259,7 +259,7 @@
   .file {
     margin-top: 3rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--sw-divider);
+    border-top: 1px solid var(--c-divider);
   }
 
   .file .row + .row {

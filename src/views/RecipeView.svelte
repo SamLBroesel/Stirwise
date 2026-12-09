@@ -125,7 +125,7 @@
     margin: 1rem 0;
     padding: 0.75rem 1rem;
     border-left: 4px solid var(--sw-gold);
-    background: var(--sw-cream);
+    background: var(--sw-surface-raised);
     border-radius: 0 12px 12px 0;
   }
 
@@ -145,13 +145,13 @@
   }
 
   tr.optional {
-    color: var(--sw-muted);
+    color: var(--c-muted);
     font-style: italic;
   }
 
   .optional-label {
     font-size: 0.75rem;
-    border: 1px solid var(--sw-muted);
+    border: 1px solid var(--c-muted);
     border-radius: 6px;
     padding: 0 0.3rem;
     margin-left: 0.3rem;

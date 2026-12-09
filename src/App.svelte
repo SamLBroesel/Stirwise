@@ -56,7 +56,7 @@
 {#if router.current.name === 'cooking'}
   <CookingMode id={router.current.id} />
 {:else}
-  <header class="app-bar">
+  <header class="app-bar sw-dark">
     <a class="brand" href={routeHref({ name: 'list' })}>
       <Logo />
       <span>Stirwise</span>
@@ -95,14 +95,14 @@
     align-items: center;
     gap: 1rem;
     padding: 0.5rem 1rem;
-    background: var(--sw-surface);
-    border-bottom: 1px solid var(--sw-divider);
+    background: var(--sw-dark);
+    border-bottom: 1px solid var(--c-divider);
   }
 
   .brand {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--sw-ink);
+    color: var(--c-text);
     text-decoration: none;
     min-height: 48px;
     display: inline-flex;
@@ -118,7 +118,7 @@
     margin-left: 0.5rem;
     font-size: 0.9rem;
     font-weight: 400;
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   /* On narrow screens the claim would crowd the buttons. */
@@ -162,9 +162,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--sw-green);
+    border: 2px solid var(--c-border);
     border-radius: 12px;
-    color: var(--sw-green);
+    color: var(--c-text);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -172,7 +172,7 @@
   }
 
   nav a:hover {
-    background: var(--sw-green-soft);
+    background: var(--c-hover);
   }
 
   .offline {

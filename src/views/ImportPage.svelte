@@ -99,7 +99,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--sw-green);
+    color: var(--c-text);
     text-decoration: none;
   }
 
@@ -110,7 +110,7 @@
   label {
     display: block;
     margin-bottom: 0.4rem;
-    color: var(--sw-muted);
+    color: var(--c-muted);
   }
 
   textarea {
@@ -119,9 +119,9 @@
     font-size: max(16px, 0.9rem);
     padding: 0.75rem;
     border-radius: 12px;
-    border: 2px solid var(--sw-input-border);
-    background: var(--sw-surface);
-    color: var(--sw-ink);
+    border: 2px solid var(--c-border);
+    background: var(--c-field);
+    color: var(--c-text);
     resize: vertical;
   }
 
@@ -148,7 +148,7 @@
     margin: 1rem 0;
     padding: 0.75rem 1rem;
     border-left: 4px solid var(--sw-gold);
-    background: var(--sw-cream);
+    background: var(--sw-surface-raised);
     border-radius: 0 12px 12px 0;
   }
 
