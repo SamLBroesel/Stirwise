@@ -73,23 +73,23 @@
     gap: 0.5rem;
     overflow-x: auto;
     padding: 0.5rem 1rem;
-    background: #181818;
-    border-bottom: 1px solid #333;
+    background: var(--sw-surface);
+    border-bottom: 1px solid var(--sw-divider);
   }
 
   .timer-chip {
     flex: none;
     display: flex;
     align-items: stretch;
-    border: 2px solid #444;
+    border: 2px solid var(--sw-green);
     border-radius: 12px;
-    background: var(--surface);
+    background: var(--sw-green-soft);
     overflow: hidden;
   }
 
   .timer-chip.expired {
-    border-color: var(--accent);
-    background: #3a2a10;
+    border-color: var(--sw-warning);
+    background: var(--sw-warning-bg);
   }
 
   .timer-chip button {
@@ -97,6 +97,11 @@
     border-radius: 0;
     background: transparent;
     min-height: 48px;
+    color: var(--sw-ink);
+  }
+
+  .timer-chip button:hover:not(:disabled) {
+    background: transparent;
   }
 
   .open {
@@ -117,21 +122,22 @@
 
   .step {
     font-weight: 400;
-    color: var(--muted);
+    color: var(--sw-muted);
     font-size: 0.85em;
   }
 
   .time {
     font-variant-numeric: tabular-nums;
+    font-weight: 700;
     font-size: 1.2em;
   }
 
   .paused .time {
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   .expired .time {
-    color: var(--accent);
+    color: var(--sw-warning);
     font-weight: 700;
   }
 
@@ -141,8 +147,8 @@
     justify-content: center;
     min-width: 52px;
     padding: 0 0.6rem;
-    border-left: 1px solid #444 !important;
-    color: var(--text);
+    border-left: 1px solid var(--sw-green) !important;
+    color: var(--sw-green) !important;
     font-size: 0.85em;
   }
 
@@ -150,9 +156,9 @@
     flex: none;
     min-height: 48px;
     padding: 0 1.5rem;
-    background: var(--danger);
-    border-color: var(--danger);
-    color: #111;
+    background: var(--sw-error);
+    border-color: var(--sw-error);
+    color: var(--sw-on-dark);
     font-weight: 700;
   }
 

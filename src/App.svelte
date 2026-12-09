@@ -95,13 +95,14 @@
     align-items: center;
     gap: 1rem;
     padding: 0.5rem 1rem;
-    background: var(--surface);
+    background: var(--sw-surface);
+    border-bottom: 1px solid var(--sw-divider);
   }
 
   .brand {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--text);
+    color: var(--sw-ink);
     text-decoration: none;
     min-height: 48px;
     display: inline-flex;
@@ -117,7 +118,7 @@
     margin-left: 0.5rem;
     font-size: 0.9rem;
     font-weight: 400;
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   /* On narrow screens the claim would crowd the buttons. */
@@ -161,18 +162,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #444;
+    border: 2px solid var(--sw-green);
     border-radius: 12px;
-    color: var(--text);
+    color: var(--sw-green);
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    transition: background-color 160ms;
+  }
+
+  nav a:hover {
+    background: var(--sw-green-soft);
   }
 
   .offline {
     padding: 0.1rem 0.6rem;
     border-radius: 999px;
-    background: var(--danger);
-    color: #111;
+    background: var(--sw-error-bg);
+    color: var(--sw-error);
+    font-weight: 600;
     font-size: 0.8rem;
   }
 

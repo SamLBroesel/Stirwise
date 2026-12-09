@@ -212,7 +212,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--accent);
+    color: var(--sw-green);
     text-decoration: none;
   }
 
@@ -223,7 +223,7 @@
   label {
     display: block;
     margin: 1rem 0 0.4rem;
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   .row {
@@ -247,8 +247,9 @@
     align-items: center;
     gap: 1rem;
     padding: 0.5rem 1rem;
-    border: 2px solid var(--accent);
+    border: 1px solid var(--sw-gold-text);
     border-radius: 12px;
+    background: var(--sw-gold-soft);
   }
 
   .actions {
@@ -258,19 +259,11 @@
   .file {
     margin-top: 3rem;
     padding-top: 1rem;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--sw-divider);
   }
 
   .file .row + .row {
     margin-top: 1.5rem;
   }
 
-  .danger {
-    border-color: var(--danger);
-    color: var(--danger);
-  }
-
-  a {
-    color: var(--accent);
-  }
 </style>

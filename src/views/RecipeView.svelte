@@ -124,8 +124,8 @@
   .tip {
     margin: 1rem 0;
     padding: 0.75rem 1rem;
-    border-left: 4px solid var(--accent);
-    background: var(--surface);
+    border-left: 4px solid var(--sw-gold);
+    background: var(--sw-cream);
     border-radius: 0 12px 12px 0;
   }
 
@@ -145,13 +145,13 @@
   }
 
   tr.optional {
-    color: var(--muted);
+    color: var(--sw-muted);
     font-style: italic;
   }
 
   .optional-label {
     font-size: 0.75rem;
-    border: 1px solid var(--muted);
+    border: 1px solid var(--sw-muted);
     border-radius: 6px;
     padding: 0 0.3rem;
     margin-left: 0.3rem;
@@ -176,12 +176,13 @@
   .warnings {
     margin: 1rem 0;
     padding: 0.5rem 1rem;
-    border: 2px solid var(--danger);
+    border: 2px solid var(--sw-error);
     border-radius: 12px;
+    background: var(--sw-error-bg);
   }
 
   .warnings summary {
     cursor: pointer;
-    color: var(--danger);
+    color: var(--sw-error);
   }
 </style>

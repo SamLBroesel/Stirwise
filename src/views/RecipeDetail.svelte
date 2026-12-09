@@ -30,7 +30,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--accent);
+    color: var(--sw-green);
     text-decoration: none;
   }
 
@@ -50,8 +50,9 @@
     margin: 1rem 0.75rem 0 0;
     padding: 0 1.5rem;
     border-radius: 12px;
-    background: var(--accent);
-    color: #111;
+    border: 2px solid var(--sw-gold-text);
+    background: var(--sw-gold);
+    color: var(--sw-ink);
     font-size: 1.2rem;
     font-weight: 600;
     text-decoration: none;
@@ -64,8 +65,17 @@
     margin: 1rem 0 0;
     padding: 0 1.25rem;
     border-radius: 12px;
-    border: 2px solid #444;
-    color: var(--text);
+    border: 2px solid var(--sw-green);
+    color: var(--sw-green);
+    font-weight: 600;
     text-decoration: none;
+  }
+
+  .start-cooking:hover {
+    background: var(--sw-gold-hover);
+  }
+
+  .edit:hover {
+    background: var(--sw-green-soft);
   }
 </style>

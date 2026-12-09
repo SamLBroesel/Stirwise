@@ -156,7 +156,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--accent);
+    color: var(--sw-green);
     text-decoration: none;
   }
 
@@ -184,7 +184,7 @@
   #model,
   #spotify-client,
   #duck-level {
-    accent-color: var(--accent);
+    accent-color: var(--sw-green);
     width: 100%;
   }
 
@@ -194,9 +194,5 @@
 
   .small {
     font-size: 0.85rem;
-  }
-
-  a {
-    color: var(--accent);
   }
 </style>

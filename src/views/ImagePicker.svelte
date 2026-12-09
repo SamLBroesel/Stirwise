@@ -255,7 +255,7 @@
   }
 
   .preview.new {
-    border-color: var(--accent);
+    border-color: var(--sw-gold);
   }
 
   .controls {
@@ -277,14 +277,15 @@
   label {
     display: block;
     margin: 1rem 0 0;
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   .notice {
     margin: 0;
     padding: 0.5rem 1rem;
-    border: 2px solid var(--accent);
+    border: 1px solid var(--sw-gold-text);
     border-radius: 12px;
+    background: var(--sw-gold-soft);
   }
 
   .small {
@@ -296,15 +297,15 @@
     align-items: center;
     min-height: 48px;
     padding: 0 1rem;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--sw-green);
     border-radius: 12px;
-    color: var(--text);
+    color: var(--sw-green);
+    font-weight: 600;
     text-decoration: none;
   }
 
-  .danger {
-    border-color: var(--danger);
-    color: var(--danger);
+  .button:hover {
+    background: var(--sw-green-soft);
   }
 
   .hits {

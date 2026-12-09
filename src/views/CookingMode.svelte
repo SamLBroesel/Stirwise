@@ -446,7 +446,7 @@
     inset: 0;
     display: flex;
     flex-direction: column;
-    background: var(--bg);
+    background: var(--sw-bg);
   }
 
   .top {
@@ -454,7 +454,8 @@
     align-items: center;
     gap: 1rem;
     padding: 0.75rem 1rem;
-    background: var(--surface);
+    background: var(--sw-surface);
+    border-bottom: 1px solid var(--sw-divider);
   }
 
   .icon-button {
@@ -464,9 +465,9 @@
     min-width: 64px;
     min-height: 64px;
     font-size: 1.6rem;
-    color: var(--text);
+    color: var(--sw-green);
     text-decoration: none;
-    border: 2px solid #444;
+    border: 2px solid var(--sw-green);
     border-radius: 12px;
     background: transparent;
     padding: 0;
@@ -482,42 +483,46 @@
     height: 8px;
     margin-top: 0.4rem;
     border-radius: 4px;
-    background: #333;
+    background: var(--sw-divider);
     overflow: hidden;
   }
 
   .bar div {
     height: 100%;
-    background: var(--accent);
+    background: var(--sw-green);
     transition: width 0.2s;
   }
 
   .toggle {
     min-height: 64px;
-    border-color: #444;
+    border-color: var(--sw-input-border);
+    color: var(--sw-muted);
   }
 
   .toggle.on {
-    border-color: var(--accent);
+    border-color: var(--sw-green);
+    background: var(--sw-green-soft);
+    color: var(--sw-green);
   }
 
   .voice-toggle.awake {
-    background: var(--accent);
-    color: #111;
+    background: var(--sw-gold);
+    border-color: var(--sw-gold-text);
+    color: var(--sw-ink);
     font-weight: 700;
   }
 
   .voice-line {
     margin: 0;
     padding: 0.4rem 1rem;
-    background: var(--surface);
-    border-top: 1px solid #333;
+    background: var(--sw-surface);
+    border-bottom: 1px solid var(--sw-divider);
     font-size: 1.2rem;
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   .voice-line.error {
-    color: var(--danger);
+    color: var(--sw-error);
   }
 
   .content {
@@ -533,7 +538,8 @@
   h1 {
     margin: 0 0 0.75rem;
     font-size: clamp(2rem, 4.5vw, 3.2rem);
-    color: var(--accent);
+    line-height: 1.15;
+    color: var(--sw-ink);
   }
 
   /*
@@ -574,7 +580,7 @@
       overflow-y: auto;
       margin: -1.5rem 0 1.5rem;
       padding: 1.5rem 0 0.75rem;
-      background: var(--bg);
+      background: var(--sw-bg);
     }
   }
 
@@ -583,7 +589,9 @@
     margin: 0;
     padding: 1rem 1.25rem;
     border-radius: 16px;
-    background: var(--surface);
+    background: var(--sw-surface);
+    border: 1px solid var(--sw-divider);
+    box-shadow: var(--sw-shadow);
     font-size: 0.75em;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -604,7 +612,7 @@
   }
 
   .step-ingredients li.optional {
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   /* One line: name and duration, then start and decline. */
@@ -614,8 +622,9 @@
     gap: 0.6rem;
     margin-top: 0.75rem;
     padding: 0.35rem 0.4rem 0.35rem 0.8rem;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--sw-green);
     border-radius: 14px;
+    background: var(--sw-green-soft);
     font-size: 0.55em;
   }
 
@@ -641,9 +650,9 @@
   .tip {
     margin: 1.5rem 0 0;
     padding: 1rem 1.25rem;
-    border-left: 6px solid var(--accent);
+    border-left: 6px solid var(--sw-gold);
     border-radius: 0 16px 16px 0;
-    background: var(--surface);
+    background: var(--sw-cream);
     font-size: 0.75em;
   }
 
@@ -652,7 +661,8 @@
     grid-template-columns: 1fr 2fr;
     gap: 1rem;
     padding: 1rem;
-    background: var(--surface);
+    background: var(--sw-surface);
+    border-top: 1px solid var(--sw-divider);
   }
 
   .nav-button {
@@ -666,9 +676,14 @@
   }
 
   a.nav-button.primary {
-    background: var(--accent);
-    color: #111;
+    background: var(--sw-gold);
+    border: 2px solid var(--sw-gold-text);
+    color: var(--sw-ink);
     font-weight: 600;
+  }
+
+  a.nav-button.primary:hover {
+    background: var(--sw-gold-hover);
   }
 
   /*

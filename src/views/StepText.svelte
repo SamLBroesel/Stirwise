@@ -43,8 +43,8 @@
   }
 
   .ingredient {
-    color: var(--accent);
-    font-weight: 600;
+    color: var(--sw-gold-text);
+    font-weight: 700;
   }
 
   .cookware {
@@ -55,6 +55,8 @@
     white-space: nowrap;
     padding: 0 0.4rem;
     border-radius: 6px;
-    background: #333;
+    background: var(--sw-green-soft);
+    color: var(--sw-green);
+    font-weight: 700;
   }
 </style>

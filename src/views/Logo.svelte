@@ -25,6 +25,6 @@
     display: block;
     height: 1em;
     width: auto;
-    color: var(--accent);
+    color: var(--sw-gold);
   }
 </style>

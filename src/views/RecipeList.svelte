@@ -125,7 +125,7 @@
   }
 
   .status.stale {
-    color: var(--accent);
+    color: var(--sw-warning);
   }
 
   .tags {
@@ -137,14 +137,23 @@
 
   .tag {
     min-height: 48px;
-    border-color: #555;
+    border-color: var(--sw-input-border);
     border-radius: 999px;
+    background: var(--sw-surface);
+    color: var(--sw-ink);
+    font-weight: 400;
   }
 
+  /* Selected: light gold with brown text, plus a check mark so it does not rely on color alone. */
   .tag.selected {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #111;
+    background: var(--sw-gold-soft);
+    border-color: var(--sw-gold-text);
+    color: var(--sw-gold-text);
+    font-weight: 600;
+  }
+
+  .tag.selected::before {
+    content: '✓ ';
   }
 
   .recipes {
@@ -167,9 +176,17 @@
     min-height: 64px;
     padding: 0.5rem 1rem 0.5rem 0.5rem;
     border-radius: 12px;
-    background: var(--surface);
-    color: var(--text);
+    border: 1px solid var(--sw-divider);
+    background: var(--sw-surface);
+    box-shadow: var(--sw-shadow);
+    color: var(--sw-ink);
     text-decoration: none;
+    transition: box-shadow 160ms;
+  }
+
+  .recipes a:first-child:hover,
+  .edit:hover {
+    box-shadow: var(--sw-shadow-raised);
   }
 
   .thumb {
@@ -195,8 +212,10 @@
     justify-content: center;
     width: 64px;
     border-radius: 12px;
-    background: var(--surface);
-    color: var(--muted);
+    border: 1px solid var(--sw-divider);
+    background: var(--sw-surface);
+    box-shadow: var(--sw-shadow);
+    color: var(--sw-green);
     font-size: 1.1rem;
   }
 
@@ -207,8 +226,9 @@
 
   .warning-badge {
     margin-left: auto;
-    color: #111;
-    background: var(--accent);
+    color: var(--sw-warning);
+    background: var(--sw-warning-bg);
+    border: 1px solid var(--sw-warning);
     border-radius: 999px;
     width: 1.6rem;
     text-align: center;
@@ -238,7 +258,7 @@
 
   .empty {
     margin-top: 2rem;
-    color: var(--muted);
+    color: var(--sw-muted);
   }
 
   .welcome {

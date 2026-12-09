@@ -26,8 +26,9 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#111111',
-        theme_color: '#111111',
+        // Colors from docs/STIRWISE_DESIGN.md: page background and brand gold.
+        background_color: '#F7F6F0',
+        theme_color: '#F2A93B',
         icons: [
           // Brand kit app icons: square and opaque, the mark sits well inside the maskable safe zone.
           { src: 'app-icons/app-icon-192.png', sizes: '192x192', type: 'image/png' },

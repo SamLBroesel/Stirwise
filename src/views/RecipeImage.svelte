@@ -24,8 +24,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #2a2a2a;
-    color: #666;
+    background: var(--sw-cream);
+    color: var(--sw-muted);
     font-size: 2.2rem;
   }
 </style>

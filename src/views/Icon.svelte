@@ -52,6 +52,6 @@
   }
 
   .cancel {
-    color: var(--danger);
+    color: var(--sw-error);
   }
 </style>
