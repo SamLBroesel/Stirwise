@@ -27,6 +27,8 @@ import type {
 /** Characters that end a multi-word name before "{": another marker, braces or sentence punctuation. */
 const MULTI_WORD_NAME = /^(\p{L}[^@#~{}.,;:!?()]*?)\{/u;
 const SINGLE_WORD_NAME = /^[\p{L}\p{N}_]+/u;
+/** Title of the optional preparation block before the first step. */
+const PREP_TITLE = /^mise en place$/i;
 const OPTIONAL_NOTE = /^optional\b\s*,?\s*/i;
 
 interface StepDraft {
@@ -45,6 +47,9 @@ class RecipeParser {
   };
   private readonly generalTips: string[] = [];
   private readonly steps: Step[] = [];
+  private prep: Step | null = null;
+  /** True while the preparation block is parsed: its ingredients do not count for the recipe's list. */
+  private inPrep = false;
   private readonly ingredients: Ingredient[] = [];
   private readonly seenIngredientNames = new Set<string>();
 
@@ -70,6 +75,7 @@ class RecipeParser {
     const recipe: Recipe = {
       metadata: this.metadata,
       tips: this.generalTips,
+      prep: this.prep,
       steps: this.steps,
       ingredients: this.ingredients,
     };
@@ -192,7 +198,7 @@ class RecipeParser {
     const tip = this.tipLines.join(' ').trim();
     this.tipLines = [];
     if (tip === '') return;
-    const lastStep = this.steps[this.steps.length - 1];
+    const lastStep = this.steps[this.steps.length - 1] ?? this.prep;
     if (lastStep) lastStep.tips.push(tip);
     else this.generalTips.push(tip);
   }
@@ -210,11 +216,16 @@ class RecipeParser {
       timers: [],
       tips: [],
     };
+    // Only the first block before all steps counts as preparation; a later one stays an ordinary step.
+    this.inPrep =
+      this.prep === null && this.steps.length === 0 && draft.title !== null && PREP_TITLE.test(draft.title);
     draft.lines.forEach(({ text, line }, index) => {
       if (index > 0) appendText(step.segments, ' ');
       this.parseStepText(text, line, step);
     });
-    this.steps.push(step);
+    if (this.inPrep) this.prep = step;
+    else this.steps.push(step);
+    this.inPrep = false;
   }
 
   // ---------------------------------------------------------------- inline markers
@@ -311,15 +322,17 @@ class RecipeParser {
       optional,
     };
 
-    const key = name.toLowerCase();
-    if (this.seenIngredientNames.has(key)) {
-      this.warn(line, `Zutat „${name}“ ist mehrfach mit @ markiert; beim zweiten Mal ohne @ schreiben.`);
+    if (!this.inPrep) {
+      const key = name.toLowerCase();
+      if (this.seenIngredientNames.has(key)) {
+        this.warn(line, `Zutat „${name}“ ist mehrfach mit @ markiert; beim zweiten Mal ohne @ schreiben.`);
+      }
+      this.seenIngredientNames.add(key);
+      this.ingredients.push(ingredient);
     }
-    this.seenIngredientNames.add(key);
 
     step.ingredients.push(ingredient);
     step.segments.push({ type: 'ingredient', index: step.ingredients.length - 1 });
-    this.ingredients.push(ingredient);
   }
 
   /** Adds a timer; returns false (and warns) if duration or unit cannot be understood. */

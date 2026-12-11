@@ -14,6 +14,7 @@
     nextPosition,
     previousPosition,
   } from '../lib/cooking/navigation';
+  import { hasMiseEnPlace, miseAnnouncement, miseEnPlace } from '../lib/cooking/mise';
   import { spokenIngredient, stepAnnouncement, stepIngredientsAnnouncement } from '../lib/cooking/spoken';
   import {
     offerableTimerIndices,
@@ -53,6 +54,13 @@
 
   let position = $state(INTRO);
   const step = $derived(position >= 0 ? recipe?.steps[position] : undefined);
+
+  /** Mise en place switched on: only for this recipe and this session, nothing is stored. */
+  let mise = $state(false);
+  /** Mise en place items ticked off in this session (index into the shown list). */
+  const prepared = new SvelteSet<number>();
+  const miseAvailable = $derived(!!recipe && hasMiseEnPlace(recipe));
+  const miseContent = $derived(recipe && mise && miseAvailable ? miseEnPlace(recipe) : null);
 
   const speech = new SpeechController();
   const wakeLock = new ScreenWakeLock();
@@ -97,7 +105,7 @@
     if (!recipe) return;
     const text =
       position === INTRO
-        ? recipe.tips.join(' ')
+        ? [recipe.tips.join(' '), miseContent ? miseAnnouncement(recipe) : ''].filter(Boolean).join(' ')
         : step
           ? withTimerOffer(stepAnnouncement(step, position + 1, stepCount))
           : '';
@@ -130,6 +138,23 @@
   function declineOffered(timerIndex: number): void {
     declined.add(timerSourceKey(id, position, timerIndex));
     speech.stopSpeaking();
+  }
+
+  /** Switching on shows the preparation first, so it jumps back to the start screen. */
+  function toggleMise(): void {
+    mise = !mise;
+    if (!mise) {
+      speech.stopSpeaking();
+      return;
+    }
+    if (position === INTRO) {
+      if (settings.autoRead) readCurrent();
+    } else goTo(INTRO);
+  }
+
+  function togglePrepared(index: number): void {
+    if (prepared.has(index)) prepared.delete(index);
+    else prepared.add(index);
   }
 
   function toggleAutoRead(): void {
@@ -337,6 +362,11 @@
       <button class="toggle" class:on={settings.autoRead} onclick={toggleAutoRead}>
         Auto-Vorlesen {settings.autoRead ? 'an' : 'aus'}
       </button>
+      {#if miseAvailable}
+        <button class="toggle" class:on={mise} onclick={toggleMise} aria-pressed={mise}>
+          Mise en place {mise ? 'an' : 'aus'}
+        </button>
+      {/if}
       <button
         class="toggle voice-toggle"
         class:on={settings.voiceControl}
@@ -365,6 +395,40 @@
         {#each recipe.tips as tip, index (index)}
           <aside class="tip">{tip}</aside>
         {/each}
+        {#if miseContent}
+          <section class="mise">
+            <h2>Mise en place</h2>
+            {#if miseContent.kind === 'prep'}
+              <div class="step-text"><StepText step={miseContent.step} /></div>
+              {#each miseContent.step.tips as tip, index (index)}
+                <aside class="tip">{tip}</aside>
+              {/each}
+            {:else}
+              <ul class="mise-list">
+                {#each miseContent.ingredients as ingredient, index (index)}
+                  <li class:optional={ingredient.optional}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={prepared.has(index)}
+                        onchange={() => togglePrepared(index)}
+                      />
+                      <span class="quantity">{formatIngredientQuantity(ingredient)}</span>
+                      <span class="name" class:done={prepared.has(index)}>
+                        {ingredient.name}
+                        {#if ingredient.note}<span class="muted">({ingredient.note})</span>{/if}
+                        {#if ingredient.optional}<span class="muted">· optional</span>{/if}
+                      </span>
+                    </label>
+                  </li>
+                {/each}
+              </ul>
+              {#if miseContent.cookware.length > 0}
+                <p class="muted">Geräte: {miseContent.cookware.map((item) => item.name).join(', ')}</p>
+              {/if}
+            {/if}
+          </section>
+        {/if}
         {#if wakeLockFailed}
           <p class="muted">Hinweis: Der Bildschirm kann sich bei diesem Gerät von selbst ausschalten.</p>
         {/if}
@@ -645,6 +709,51 @@
     min-height: 52px;
     padding: 0;
     font-size: 1.1rem;
+  }
+
+  .mise h2 {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.2em;
+    color: var(--sw-gold);
+  }
+
+  .mise-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8em;
+  }
+
+  .mise-list label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 56px;
+    cursor: pointer;
+  }
+
+  .mise-list input[type='checkbox'] {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    accent-color: var(--sw-gold);
+  }
+
+  .mise-list .quantity {
+    min-width: 6ch;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ticked items are struck through, not only dimmed, so the state does not rely on colour. */
+  .mise-list .done {
+    text-decoration: line-through;
+    color: var(--c-muted);
+  }
+
+  .mise-list li.optional {
+    color: var(--c-muted);
   }
 
   .tip {

@@ -123,6 +123,7 @@ Diese Regeln gelten für die Umwandlung der Bestandsrezepte und für neue Rezept
 | Wiederholte Zutat | beim zweiten Mal ohne `@` | keine doppelte Zeile in der Zutatenliste |
 | Allgemeiner Tipp | `> …` vor dem ersten Schritt | wird vor dem Kochstart angezeigt und auf Wunsch vorgelesen |
 | Tipp zu einem Schritt | `> …` nach dem Schritt | erscheint unter genau diesem Schritt |
+| Mise en place (optional) | erster Block `= Mise en place` vor allen Schritten, Zutaten darin ohne `@` | zählt nicht als Schritt; Kochmodus zeigt ihn auf dem Startbildschirm, wenn „Mise en place“ eingeschaltet ist; ohne Block erscheinen Zutaten (zum Abhaken) und Geräte |
 | Bedingter Timer | Timer normal markieren | App bietet ihn an, „Nein“ überspringt |
 | Zutat nirgends verwendet | in den passenden Schritt einbauen | jede Zutat erscheint in mindestens einem Schritt |
 
@@ -150,6 +151,7 @@ Die App hat zwei Modi: Übersicht zum Finden und Pflegen, Kochmodus zum freihän
 ### Kochmodus
 
 - Vollbild, ein Schritt pro Bildschirm, große Schrift, lesbar aus ca. 1,5 m
+- Mise en place: Der Schalter „Mise en place“ in der Kopfzeile gilt nur für dieses Rezept und diese Sitzung und wird nicht gespeichert. Eingeschaltet erscheint auf dem Startbildschirm (nach den allgemeinen Tipps) der Block „Mise en place“ aus dem Rezept, sonst die Zutatenliste zum Abhaken mit den Geräten; beim Vorlesen des Startbildschirms wird er mitgelesen. Ein Herd- oder Ofenhinweis gehört in den eigenen Block („Ofen auf 180 Grad vorheizen“).
 - Die Zutaten genau dieses Schritts mit Mengen für die gewählte Portionenzahl stehen links oben, darunter die angebotenen Timer (einzeilig, ▶ startet, ⊘ lehnt ab). Rechts stehen Schritt-Titel, Schritttext und Tipps. Ist der Text länger, scrollt nur die rechte Seite; die Zutaten bleiben sichtbar. Im Hochformat stehen die Zutaten über dem Text und bleiben beim Scrollen oben angeheftet.
 - Fortschritt oben („Schritt 4 von 9“), Wischen als Ersatz für Sprache
 - Display bleibt an, solange der Kochmodus aktiv ist

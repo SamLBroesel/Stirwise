@@ -320,3 +320,31 @@ describe('parseRecipe – cookware and timers', () => {
     expect(duration.warnings[0]?.message).toContain('Dauer „lange“');
   });
 });
+
+describe('parseRecipe – Mise-en-place block', () => {
+  it('takes the block titled "Mise en place" out of the steps', () => {
+    const { recipe, warnings } = parseRecipe(
+      body('= mise en place\n\n@Mehl{100%g} abwiegen.\n\n> Tipp dazu.\n\n= Backen\n\nMehl mit @Wasser{} mischen.'),
+    );
+    expect(warnings).toEqual([]);
+    expect(recipe.prep && stepText(recipe.prep)).toBe('Mehl abwiegen.');
+    expect(recipe.prep?.tips).toEqual(['Tipp dazu.']);
+    expect(recipe.steps).toHaveLength(1);
+    expect(recipe.steps[0]?.tips).toEqual([]);
+  });
+
+  it('does not count ingredients of the block twice', () => {
+    const { recipe, warnings } = parseRecipe(
+      body('= Mise en place\n\n@Mehl{100%g} abwiegen.\n\n= Backen\n\n@Mehl{100%g} verrühren.'),
+    );
+    expect(warnings).toEqual([]);
+    expect(recipe.ingredients.map((item) => item.name)).toEqual(['Mehl']);
+  });
+
+  it('is null without such a block, and a later block stays a step', () => {
+    expect(parseRecipe(GULASCH).recipe.prep).toBeNull();
+    const { recipe } = parseRecipe(body('= Backen\n\nBacken.\n\n= Mise en place\n\nSpäter.'));
+    expect(recipe.prep).toBeNull();
+    expect(recipe.steps).toHaveLength(2);
+  });
+});

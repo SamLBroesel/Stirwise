@@ -30,6 +30,7 @@ Danach der Ablauf:
 - Zahlen: Dezimalzahlen mit Punkt (2.5), Brüche erlaubt (1/2).
 - Einheiten kurz: g, kg, ml, l, EL, TL, Prise, Messerspitze, Bund, Dose, Stück, Zehe usw.
 - Tipps: Zeilen mit "> " vor dem ersten Schritt sind allgemeine Tipps zum Rezept; "> " direkt nach einem Schritt ist ein Tipp zu genau diesem Schritt.
+- Mise en place (optional): Nur wenn der Originaltext eine eigene Vorbereitung vor dem Kochen nennt (Schneiden, Abwiegen, Ofen vorheizen), darf als allererster Block nach den allgemeinen Tipps "= Mise en place" mit einem Absatz dazu stehen. Die Schritte bleiben vollständig, Zutaten werden dort nicht mit @ markiert. Ohne solche Angaben im Original keinen Block anlegen.
 - Zeilen mit "-- " sind Kommentare; die App zeigt sie nicht an.
 
 # Regeln

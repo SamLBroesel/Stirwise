@@ -71,6 +71,11 @@ export interface Recipe {
   metadata: RecipeMetadata;
   /** Tips before the first step: shown before cooking starts. */
   tips: string[];
+  /**
+   * Optional block "= Mise en place" before the first step: the preparation as free text.
+   * Not part of `steps`; the cooking mode shows it first when mise en place is switched on.
+   */
+  prep: Step | null;
   steps: Step[];
   /** Ingredient list of the whole recipe, in order of first appearance. */
   ingredients: Ingredient[];
