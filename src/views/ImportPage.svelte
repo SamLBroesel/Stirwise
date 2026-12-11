@@ -2,12 +2,12 @@
   import { importDraft as draft } from '../app/importDraft.svelte';
   import { routeHref } from '../app/routes';
   import { settings } from '../app/settings.svelte';
-  import { isDriveConfigured } from '../lib/drive/driveSession';
+  import { dropbox } from '../app/dropbox.svelte';
   import RecipeEditor from './RecipeEditor.svelte';
 
   /*
    * New recipe from free text: paste, let Claude convert it into the .cook format, check the preview,
-   * fix the text if needed and save it to Drive. Our parser checks every change live.
+   * fix the text if needed and save it to Dropbox. Our parser checks every change live.
    */
 
   let { online }: { online: boolean } = $props();
@@ -70,15 +70,15 @@
     <RecipeEditor bind:text={draft.cookText} fileName={draft.fileName} />
 
     <div class="save">
-      <label for="file-name">Dateiname in Drive (Stirwise/rezepte/)</label>
+      <label for="file-name">Dateiname in Dropbox (Apps/Stirwise/rezepte/)</label>
       <input id="file-name" bind:value={draft.fileNameInput} placeholder={draft.fileName} />
       <div class="actions">
         <button
           class="primary"
           onclick={() => draft.save()}
-          disabled={draft.saving || !online || !isDriveConfigured()}
+          disabled={draft.saving || !online || !dropbox.configured}
         >
-          {draft.saving ? 'Speichere …' : 'In Drive speichern'}
+          {draft.saving ? 'Speichere …' : 'In Dropbox speichern'}
         </button>
         <button onclick={discard} disabled={draft.saving}>Verwerfen</button>
       </div>

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { library } from '../app/library.svelte';
   import { routeHref } from '../app/routes';
-  import { isDriveConfigured } from '../lib/drive/driveSession';
+  import { dropbox } from '../app/dropbox.svelte';
+  import { FOLDER_LABEL } from '../lib/dropbox/stirwiseFolder';
   import { timers } from '../app/timers.svelte';
   import Icon from './Icon.svelte';
   import Logo from './Logo.svelte';
@@ -15,7 +16,7 @@
   const tags = $derived(allTags(library.entries));
   const visible = $derived(filterCatalog(library.entries, query, selectedTags));
   // timers.now ticks every second, so the age stays current.
-  const stale = $derived(isDriveConfigured() && isSyncStale(library.lastSync, timers.now));
+  const stale = $derived(dropbox.connected && isSyncStale(library.lastSync, timers.now));
 
   function toggleTag(tag: string): void {
     selectedTags = selectedTags.includes(tag)
@@ -43,17 +44,22 @@
   <button
     class:primary={stale}
     onclick={() => library.sync()}
-    disabled={library.syncing || !isDriveConfigured()}
+    disabled={library.syncing || !dropbox.configured}
   >
-    {library.syncing ? 'Gleiche ab …' : 'Mit Drive abgleichen'}
+    {library.syncing
+      ? 'Gleiche ab …'
+      : dropbox.connected
+        ? 'Mit Dropbox abgleichen'
+        : 'Mit Dropbox verbinden'}
   </button>
 </section>
 
 <p class="status" class:muted={!stale} class:stale>
   {#if library.lastSync}Zuletzt abgeglichen {formatSyncAge(library.lastSync, timers.now)}. {syncSummary()}{:else}Noch
-    nicht mit Google Drive abgeglichen.{/if}
+    nicht mit Dropbox abgeglichen.{/if}
   {#if stale && library.lastSync}Bitte abgleichen, damit neue Rezepte auf dem Tablet sind.{/if}
 </p>
+{#if dropbox.error}<p class="error">{dropbox.error}</p>{/if}
 {#if library.error}<p class="error">{library.error}</p>{/if}
 
 {#if tags.length > 0}
@@ -73,8 +79,8 @@
     <Logo label="Stirwise" />
     <p class="hello">Meet Stirwise. Your kitchen buddy.</p>
     <p class="empty">
-      Noch keine Rezepte auf diesem Gerät. „Mit Drive abgleichen“ lädt die Rezepte aus
-      <code>Stirwise/rezepte/</code>, „+ Rezept“ legt ein neues an.
+      Noch keine Rezepte auf diesem Gerät. „Mit Dropbox abgleichen“ lädt die Rezepte aus
+      <code>{FOLDER_LABEL}/rezepte/</code> deiner Dropbox, „+ Rezept“ legt ein neues an.
     </p>
   </div>
 {:else if visible.length === 0}

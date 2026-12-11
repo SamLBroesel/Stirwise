@@ -1,5 +1,4 @@
 <script lang="ts">
-  import DrivePanel from './DrivePanel.svelte';
   import VoicePanel from './VoicePanel.svelte';
 
   /* Phase 1 test panels; they are replaced step by step by the real cooking mode in phase 3 (timer: done). */
@@ -10,7 +9,6 @@
 
 <div class="panels">
   <VoicePanel />
-  <DrivePanel />
 </div>
 
 <style>

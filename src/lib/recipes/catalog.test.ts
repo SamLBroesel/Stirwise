@@ -4,7 +4,7 @@ import type { StoredRecipeFile } from './recipeStore';
 
 function file(id: string, title: string | null, tags: string[], body: string): StoredRecipeFile {
   const header = ['---', title ? `title: ${title}` : '', `tags: [${tags.join(', ')}]`, '---'].join('\n');
-  return { id, fileName: `${id}.cook`, modifiedTime: 't', text: `${header}\n\n${body}` };
+  return { id, fileName: `${id}.cook`, rev: 't', text: `${header}\n\n${body}` };
 }
 
 const catalog = buildCatalog([

@@ -23,12 +23,13 @@ describe('removeLegacyStorage', () => {
       'kochbuch.driveToken',
       'kochbuch.spotify',
       'stirwise.driveToken',
+      'stirwise.dropbox',
       'other',
     ]);
     const removed = await removeLegacyStorage(storage);
-    expect([...remaining]).toEqual(['stirwise.driveToken', 'other']);
+    expect([...remaining]).toEqual(['stirwise.dropbox', 'other']);
     expect(deleted).toEqual(['db:kochbuch', 'cache:kochbuch-models-v1']);
-    expect(removed).toHaveLength(4);
+    expect(removed).toHaveLength(5);
   });
 
   it('goes on when one part fails', async () => {

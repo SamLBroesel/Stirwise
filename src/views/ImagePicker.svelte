@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { library } from '../app/library.svelte';
-  import { isDriveConfigured, saveRecipeImage, trashRecipeImages } from '../lib/drive/driveSession';
+  import { dropbox } from '../app/dropbox.svelte';
+  import { FOLDER_LABEL } from '../lib/dropbox/stirwiseFolder';
   import { downloadImage, imageFromClipboard, pastedImage, toRecipeJpeg } from '../lib/images/imageInput';
   import { searchOpenverse, type ImageHit } from '../lib/images/openverse';
   import { googleImageSearchUrl, imageAddressFrom, imageFileNameFor } from '../lib/images/recipeImage';
@@ -10,7 +11,7 @@
   /**
    * The picture of a recipe: paste it (button or Ctrl+V), upload a file or take a photo, load it from a web
    * address, or search openly licensed pictures. A new picture is shown first and only saved to
-   * Stirwise/bilder in Drive on "Bild speichern".
+   * Apps/Stirwise/bilder in Dropbox on "Bild speichern".
    */
 
   let { fileName, title, online }: { fileName: string; title: string; online: boolean } = $props();
@@ -36,7 +37,7 @@
   });
 
   const currentUrl = $derived(library.imageUrl(fileName));
-  const canSave = $derived(online && isDriveConfigured() && !busy);
+  const canSave = $derived(online && dropbox.configured && !busy);
 
   onDestroy(() => {
     if (candidate) URL.revokeObjectURL(candidate.url);
@@ -115,12 +116,12 @@
     const chosen = candidate;
     if (!chosen) return Promise.resolve();
     return run('save', async () => {
-      const saved = await saveRecipeImage(fileName, chosen.jpeg);
+      const saved = await dropbox.files().saveRecipeImage(fileName, chosen.jpeg);
       await library.pictureSaved(saved, chosen.jpeg);
       URL.revokeObjectURL(chosen.url);
       candidate = null;
       hits = null;
-      info = `Gespeichert als Stirwise/bilder/${saved.file.name}.`;
+      info = `Gespeichert als ${FOLDER_LABEL}/bilder/${saved.file.name}.`;
     });
   }
 
@@ -130,11 +131,15 @@
   }
 
   function remove(): Promise<void> {
-    if (!confirm('Bild dieses Rezepts löschen? Es kommt in den Papierkorb von Google Drive.')) {
+    if (
+      !confirm(
+        'Bild dieses Rezepts löschen? Es lässt sich in der Dropbox unter „Gelöschte Dateien“ wiederherstellen.',
+      )
+    ) {
       return Promise.resolve();
     }
     return run('remove', async () => {
-      await library.picturesRemoved(await trashRecipeImages(fileName));
+      await library.picturesRemoved(await dropbox.files().deleteRecipeImages(fileName));
       info = 'Bild gelöscht.';
     });
   }

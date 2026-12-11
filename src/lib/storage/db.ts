@@ -1,5 +1,5 @@
 /**
- * Minimal promise wrapper around IndexedDB. IndexedDB is the local cache; Google Drive stays the source of truth.
+ * Minimal promise wrapper around IndexedDB. IndexedDB is the local cache; Dropbox stays the source of truth.
  */
 export const DB_NAME = 'stirwise';
 const DB_VERSION = 3;

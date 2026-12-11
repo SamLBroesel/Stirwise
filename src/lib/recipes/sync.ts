@@ -1,6 +1,6 @@
 import type { RecipeFileStore } from './recipeStore';
 
-/** Where recipe files come from; implemented by Google Drive, faked in tests. */
+/** Where recipe files come from; implemented by Dropbox (StirwiseFolder), faked in tests. */
 export interface RecipeSource {
   listRecipeFiles(): Promise<RemoteRecipeFile[]>;
   readText(id: string): Promise<string>;
@@ -9,7 +9,7 @@ export interface RecipeSource {
 export interface RemoteRecipeFile {
   id: string;
   name: string;
-  modifiedTime: string;
+  rev: string;
 }
 
 export interface SyncReport {
@@ -36,12 +36,12 @@ export async function syncRecipes(source: RecipeSource, store: RecipeFileStore):
   for (const file of remote) {
     const cached = local.get(file.id);
     local.delete(file.id);
-    if (cached && cached.modifiedTime === file.modifiedTime && cached.fileName === file.name) {
+    if (cached && cached.rev === file.rev && cached.fileName === file.name) {
       report.unchanged++;
       continue;
     }
     const text = await source.readText(file.id);
-    await store.save({ id: file.id, fileName: file.name, modifiedTime: file.modifiedTime, text });
+    await store.save({ id: file.id, fileName: file.name, rev: file.rev, text });
     if (cached) report.updated++;
     else report.added++;
   }

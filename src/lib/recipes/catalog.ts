@@ -6,8 +6,8 @@ import type { StoredRecipeFile } from './recipeStore';
 export interface CatalogEntry {
   id: string;
   fileName: string;
-  /** Drive modifiedTime of the cached version; editing checks it before overwriting. */
-  modifiedTime: string;
+  /** Dropbox revision of the cached version; saving an edit only overwrites exactly this version. */
+  rev: string;
   /** The .cook source, for editing. */
   text: string;
   title: string;
@@ -25,7 +25,7 @@ export function buildCatalog(files: StoredRecipeFile[]): CatalogEntry[] {
       return {
         id: file.id,
         fileName: file.fileName,
-        modifiedTime: file.modifiedTime,
+        rev: file.rev,
         text: file.text,
         title,
         recipe,

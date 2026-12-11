@@ -4,7 +4,7 @@ Dec 3, 2026 · @André
 
 ## Ziel und Rahmenbedingungen
 
-**Name und Marke:** Die App heißt Stirwise (Claims: „Cook smart. Eat happy.“ und „Your kitchen buddy.“, Markenfarbe #F2A93B). Logo, Favicons und App-Icons stammen aus dem Brand-Kit und liegen in `public/favicons/`, `public/app-icons/` und als Komponente `src/views/Logo.svelte`. Der Drive-Ordner heißt `Stirwise/`, der lokale Speicher `stirwise` (IndexedDB), `stirwise.*` (localStorage) und `stirwise-models-v1` (Cache für das Sprachmodell); Reste des früheren Namens „Stirwise“ räumt die App beim Start einmal weg. Beim alten Namen bleibt nur das Aktivierungswort „Hey Koch“, weil das deutsche Sprachmodell „Stirwise“ nicht erkennt. In der App: Logo und Name in der Kopfzeile, „Cook smart. Eat happy.“ daneben (auf schmalen Bildschirmen ausgeblendet), „Meet Stirwise. Your kitchen buddy.“ als Begrüßung, solange noch keine Rezepte auf dem Gerät sind. Farben und Gestaltung folgen `docs/STIRWISE_DESIGN.md` (mittleres Theme: greige Flächen mit Stein- und Beigetönen, Kopfzeile und Kochmodus in warmem Anthrazit, Gold als Akzent).
+**Name und Marke:** Die App heißt Stirwise (Claims: „Cook smart. Eat happy.“ und „Your kitchen buddy.“, Markenfarbe #F2A93B). Logo, Favicons und App-Icons stammen aus dem Brand-Kit und liegen in `public/favicons/`, `public/app-icons/` und als Komponente `src/views/Logo.svelte`. Der Dropbox-App-Ordner heißt `Apps/Stirwise/`, der lokale Speicher `stirwise` (IndexedDB), `stirwise.*` (localStorage) und `stirwise-models-v1` (Cache für das Sprachmodell); Reste des früheren Namens „Stirwise“ räumt die App beim Start einmal weg. Beim alten Namen bleibt nur das Aktivierungswort „Hey Koch“, weil das deutsche Sprachmodell „Stirwise“ nicht erkennt. In der App: Logo und Name in der Kopfzeile, „Cook smart. Eat happy.“ daneben (auf schmalen Bildschirmen ausgeblendet), „Meet Stirwise. Your kitchen buddy.“ als Begrüßung, solange noch keine Rezepte auf dem Gerät sind. Farben und Gestaltung folgen `docs/STIRWISE_DESIGN.md` (mittleres Theme: greige Flächen mit Stein- und Beigetönen, Kopfzeile und Kochmodus in warmem Anthrazit, Gold als Akzent).
 
 Eine Web-App verwaltet meine Rezepte und führt mich am Android-Tablet freihändig durchs Kochen: Schritte werden vorgelesen, per Sprache weitergeschaltet, Timer laufen im Hintergrund, Nachfragen beantwortet die App.
 
@@ -13,7 +13,7 @@ Eine Web-App verwaltet meine Rezepte und führt mich am Android-Tablet freihänd
 - Einzelnutzer: nur ich koche damit, keine Benutzerverwaltung.
 - Keine laufenden Kosten: kein Server, kein Abo. Einzige Ausnahme sind Cent-Beträge für Sprachmodell-Aufrufe bei Bedarf.
 - Gerät beim Kochen: Android-Tablet. Am PC wird gepflegt und bearbeitet.
-- Ablage: Google Drive, damit Tablet und PC auf denselben Bestand zugreifen.
+- Ablage: Dropbox, damit Tablet und PC auf denselben Bestand zugreifen (bis 11.12.2026 Google Drive, siehe „Wechsel von Google Drive zu Dropbox“).
 - Echo Show 10 ist nicht Teil der App. Er bleibt für Musik oder eigene Alexa-Timer. Läuft dort Spotify, kann die App die Musik beim Sprechen leiser drehen (optional, siehe „Musik leiser beim Sprechen“).
 
 **Nicht im Umfang (vorerst)**
@@ -24,23 +24,23 @@ Eine Web-App verwaltet meine Rezepte und führt mich am Android-Tablet freihänd
 
 ## Architektur
 
-Die App ist eine PWA ohne eigenen Server: GitHub Pages liefert sie aus, Google Drive hält die Rezepte, die Claude API wird nur für freie Nachfragen gerufen.
+Die App ist eine PWA ohne eigenen Server: GitHub Pages liefert sie aus, die Dropbox hält die Rezepte, die Claude API wird nur für freie Nachfragen gerufen.
 
 &#91;embedded content: Architektur · Tablet, zwei kostenlose Dienste, eine API\]
 
 Das Tablet arbeitet aus dem lokalen Cache. Fällt das WLAN beim Kochen aus, laufen Kochmodus, Timer und feste Sprachbefehle weiter; nur Nachfragen und Synchronisation pausieren.
 
-**Abgleich mit Drive:** Ein neues Google-Zugriffstoken gibt es nur über das Anmelde-Popup, und Browser blockieren Popups ohne Antippen. Deshalb gleicht die App still im Hintergrund ab (beim Start, wenn das Netz zurückkommt, beim Zurückkehren in die App; höchstens alle 10 Minuten), solange das Token der letzten Anmeldung noch gilt (eine Stunde). Das Token liegt dafür mit Ablaufzeit und erteilten Berechtigungen im lokalen Speicher des Geräts und verfällt von selbst. Die App fragt vollen Drive-Zugriff an (`drive`), weil sie importierte Rezepte in den vorhandenen Ordner `Stirwise/rezepte/` schreibt; ein älteres Nur-Lese-Token reicht weiter zum Abgleichen, beim ersten Speichern fragt die App dann neu. Fehler beim stillen Abgleich bleiben unsichtbar, der Cache gilt weiter. Ist der letzte Abgleich älter als einen Tag, hebt die Rezeptliste das hervor; ein Tipp auf „Mit Drive abgleichen“ genügt (bei bestehender Zustimmung schließt sich das Popup sofort).
+**Abgleich mit Dropbox:** Die App meldet sich einmal bei Dropbox an (OAuth mit PKCE, ohne Client-Secret; die App verlässt dafür kurz die Seite und kehrt zurück). Danach liegt ein Refresh-Token im lokalen Speicher des Geräts, mit dem die App ohne Rückfrage ein frisches Zugriffstoken (4 Stunden gültig) holt. Deshalb gleicht sie still im Hintergrund ab (beim Start, wenn das Netz zurückkommt, beim Zurückkehren in die App; höchstens alle 10 Minuten). Die Dropbox-App hat nur Zugriff auf ihren App-Ordner `Apps/Stirwise/` (Berechtigungen `files.metadata.read`, `files.content.read`, `files.content.write`). Fehler beim stillen Abgleich bleiben unsichtbar, der Cache gilt weiter. Ist der letzte Abgleich älter als einen Tag, hebt die Rezeptliste das hervor; ein Tipp auf „Mit Dropbox abgleichen“ genügt. Ohne Verbindung heißt der Knopf „Mit Dropbox verbinden“; verbinden und trennen geht auch in den Einstellungen. Entzieht man der App in der Dropbox den Zugriff, vergisst sie die Anmeldung beim nächsten Abgleich.
 
 **Technikentscheidung**
 
 | Baustein | Wahl | Begründung |
 | --- | --- | --- |
-| Sprache und UI | TypeScript, Vite, Svelte | Kleines Bundle, startet auf dem Tablet sofort. Sprach- und Drive-Zugriff sind Browser-APIs; Blazor bräuchte dafür JS-Interop und lädt deutlich mehr. |
+| Sprache und UI | TypeScript, Vite, Svelte | Kleines Bundle, startet auf dem Tablet sofort. Sprach- und Dropbox-Zugriff sind Browser-APIs bzw. `fetch`; Blazor bräuchte dafür JS-Interop und lädt deutlich mehr. |
 | Cooklang-Parser | vorhandene JS-Bibliothek prüfen, sonst eigener | Format ist einfach, ein eigener Parser ist überschaubar |
 | Offline | Service Worker + IndexedDB | App und Rezepte liegen lokal auf dem Tablet |
 | Hosting | GitHub Pages, Deployment per GitHub Actions | kostenlos, jeder Push aktualisiert die App |
-| Drive-Zugriff | Google Identity Services + Drive API im Browser | keine Server-Komponente nötig |
+| Dropbox-Zugriff | OAuth mit PKCE + Dropbox API v2 per `fetch` im Browser (übernommen aus Seedly/ReDo) | keine Server-Komponente, keine Bibliothek nötig; Refresh-Token erlaubt Abgleich ohne erneute Anmeldung |
 | Musik leiser (optional) | Spotify Web API, Anmeldung per Authorization Code + PKCE im Browser | Spotify spielt auf einem anderen Gerät; nur dessen Lautstärke wird geregelt, ohne Server und ohne Client-Secret |
 
 ## Datenformat
@@ -93,10 +93,10 @@ Mit Deckel auf kleiner Hitze ~Schmoren{2-2.5%Stunden} sanft köcheln lassen, bis
 Ist die Soße zu dünn, ohne Deckel ~Einkochen{10-15%Minuten} einkochen lassen. Zum Schluss mit Salz und Pfeffer abschmecken.
 ```
 
-**Ordnerstruktur in Google Drive**
+**Ordnerstruktur in der Dropbox**
 
 ```
-Stirwise/
+Apps/Stirwise/
 ├── rezepte/
 │   ├── Spaghetti Bolognese.cook
 │   └── Gulasch.cook
@@ -105,7 +105,7 @@ Stirwise/
 └── einstellungen.json
 ```
 
-Die Dateien bleiben ohne App lesbar und lassen sich mit jedem Editor bearbeiten. Das ist zugleich das Backup-Konzept: Drive versioniert, und der Ordner lässt sich jederzeit kopieren.
+Die Dateien bleiben ohne App lesbar und lassen sich mit jedem Editor bearbeiten. Das ist zugleich das Backup-Konzept: Dropbox versioniert, und der Ordner lässt sich jederzeit kopieren.
 
 ### Konventionen für alle Rezepte
 
@@ -136,7 +136,7 @@ Die App hat zwei Modi: Übersicht zum Finden und Pflegen, Kochmodus zum freihän
 
 - Liste aller Rezepte mit Suche (Titel, Zutat) und Filter nach Tags; jede Kachel zeigt das Bild des Rezepts, ohne Bild einen Platzhalter
 - Detailansicht: Bild, Zutatenliste, Schritte, Portionen umrechnen
-- Bild pro Rezept (oben auf der Bearbeiten-Seite): höchstens eins, keine Bilder pro Schritt. Zuordnung über den Namen: `bilder/Gulasch.jpg` gehört zu `rezepte/Gulasch.cook`, die Rezeptdatei bleibt unverändert; Umbenennen und Löschen in der App nehmen das Bild mit. Am PC abgelegte Bilder dürfen auch PNG oder WebP sein; gibt es mehrere, gilt das neueste. Die App verkleinert jedes Bild auf höchstens 1200 Pixel und speichert es als JPEG in Drive; der Abgleich lädt die Bilder in den lokalen Speicher, damit sie offline sichtbar sind. Ein neues Bild erscheint erst als Vorschau und wird mit „Bild speichern“ abgelegt. Woher es kommen kann:
+- Bild pro Rezept (oben auf der Bearbeiten-Seite): höchstens eins, keine Bilder pro Schritt. Zuordnung über den Namen: `bilder/Gulasch.jpg` gehört zu `rezepte/Gulasch.cook`, die Rezeptdatei bleibt unverändert; Umbenennen und Löschen in der App nehmen das Bild mit. Am PC abgelegte Bilder dürfen auch PNG oder WebP sein; gibt es mehrere, gilt das neueste. Die App verkleinert jedes Bild auf höchstens 1200 Pixel und speichert es als JPEG in der Dropbox; der Abgleich lädt die Bilder in den lokalen Speicher, damit sie offline sichtbar sind. Ein neues Bild erscheint erst als Vorschau und wird mit „Bild speichern“ abgelegt. Woher es kommen kann:
   - Zwischenablage: Knopf „Aus Zwischenablage einfügen“ oder Strg+V; ein Bild oder eine kopierte Bildadresse
   - Datei hochladen, am Tablet auch direkt mit der Kamera
   - Bildadresse einfügen; die App lädt das Bild selbst herunter
@@ -144,7 +144,7 @@ Die App hat zwei Modi: Übersicht zum Finden und Pflegen, Kochmodus zum freihän
   - Suche nach frei lizenzierten Bildern in der App über Openverse (Wikimedia Commons, Flickr u. a.), ohne Schlüssel
 
   Grenzen ohne eigenen Server: Der Browser darf ein fremdes Bild nur herunterladen, wenn dessen Bildserver das erlaubt (CORS). Viele tun das (Wikimedia, der Bildserver von Chefkoch), andere nicht; dann bleibt „Bild kopieren“. Eine Google-Bildersuche direkt in der App geht nicht: Googles Such-API nimmt keine neuen Nutzer mehr an und wird zum 1.1.2027 abgeschaltet. Die Suche von Chefkoch lässt der Browser nicht zu, Pexels und Unsplash bräuchten einen eigenen Schlüssel.
-- Bearbeiten (Stift auf jeder Kachel der Übersicht und in der Detailansicht): `.cook`-Text neben der Live-Vorschau, Speichern überschreibt dieselbe Datei in Drive. Wurde die Datei seit dem letzten Abgleich in Drive geändert (z. B. am PC), verweigert die App das Speichern, damit nichts verloren geht. Statt selbst im Text zu ändern, kann ich die Änderung in Worten beschreiben („Für 4 Personen statt 2“, „Sahne durch Crème fraîche ersetzen“); Claude ändert die Datei, die App prüft sie wie beim Import, und das Ergebnis landet zur Kontrolle im Editor (mit „Rückgängig“). Unten auf der Seite: Datei umbenennen (nie auf einen vorhandenen Namen) und Rezept löschen (die Datei kommt in den Papierkorb von Google Drive, 30 Tage wiederherstellbar). Später (Phase 4) optional ein Formular statt des Textes.
+- Bearbeiten (Stift auf jeder Kachel der Übersicht und in der Detailansicht): `.cook`-Text neben der Live-Vorschau, Speichern überschreibt dieselbe Datei in der Dropbox. Wurde die Datei seit dem letzten Abgleich dort geändert (z. B. am PC), verweigert die App das Speichern (sie schreibt nur auf die zuletzt abgeglichene Revision), damit nichts verloren geht. Statt selbst im Text zu ändern, kann ich die Änderung in Worten beschreiben („Für 4 Personen statt 2“, „Sahne durch Crème fraîche ersetzen“); Claude ändert die Datei, die App prüft sie wie beim Import, und das Ergebnis landet zur Kontrolle im Editor (mit „Rückgängig“). Unten auf der Seite: Datei umbenennen (nie auf einen vorhandenen Namen) und Rezept löschen (die Datei wird in der Dropbox gelöscht und lässt sich dort unter „Gelöschte Dateien“ wiederherstellen). Später (Phase 4) optional ein Formular statt des Textes.
 - Neues Rezept aus Freitext (Seite „+ Rezept“): Text einfügen, Claude wandelt ihn in Cooklang um, ich prüfe und speichere (siehe „Rezept-Import per KI“)
 
 ### Kochmodus
@@ -204,7 +204,7 @@ Die Erkennung soll tolerant sein (Synonyme, „äh“, Zahlwörter wie „fünf�
 
 - Beispiele: „Was nehme ich statt Buttermilch?“, „Kann ich das einfrieren?“, „Woran erkenne ich, dass das Öl heiß genug ist?“
 - Aufruf direkt vom Tablet an die Claude API, kurze Antworten (1–3 Sätze) zum Vorlesen
-- API-Key wird einmal in den Einstellungen eingegeben und nur lokal gespeichert, nie im Code oder in Drive
+- API-Key wird einmal in den Einstellungen eingegeben und nur lokal gespeichert, nie im Code oder in der Dropbox
 - Ausgabenlimit in der Anthropic Console, z. B. 5 € pro Monat
 - Ohne Internet oder Key: die App sagt „Das kann ich gerade nicht beantworten“, alles andere läuft weiter
 
@@ -248,6 +248,15 @@ Fünf technische Risiken werden vor der eigentlichen Umsetzung in einem kleinen 
 | Aktivierungswort | Freie Bibliotheken unterscheiden sich bei eigenen Wörtern, Lizenz und Deutsch | 2 Bibliotheken mit „Hey Koch“ testen, auch mit laufender Dunstabzugshaube | Vorgefertigtes Wort nutzen, oder Antippen bzw. Hand vor die Kamera als Auslöser |
 | Mikrofon in lauter Küche | Fehl- oder Nichterkennung beim Braten | Test am Herd | Freisprecheinrichtung per USB/Bluetooth am Tablet |
 | Bildschirm aus / App im Hintergrund | Android kann Browser-Apps einschränken, Timer könnten stocken | Timer 30 Min. laufen lassen, Tablet unberührt | Endzeit statt Countdown speichern; bei Rückkehr neu berechnen |
+
+### Wechsel von Google Drive zu Dropbox (11.12.2026)
+
+Die Drive-Anbindung war im Alltag nicht stabil: Google gibt im Browser nur ein Zugriffstoken für eine Stunde aus, ein neues gibt es nur über das Anmelde-Popup, das Browser ohne Antippen blockieren. Der Abgleich im Hintergrund lief deshalb oft nicht, und der Testmodus der Google-App verlangte regelmäßig neue Anmeldungen. Dropbox gibt bei der Anmeldung mit PKCE ein Refresh-Token aus, mit dem die App ohne Rückfrage weiterarbeitet; die Umsetzung stammt aus den Projekten Seedly und ReDo, wo sie sich bewährt hat.
+
+- Ablage im App-Ordner `Apps/Stirwise/` mit `rezepte/` und `bilder/` (wie vorher `Stirwise/` in Drive). Die Bestandsdateien werden einmal von Hand aus Drive dorthin kopiert.
+- Änderungserkennung über die Dropbox-Revision (`rev`) statt Drives `modifiedTime`; eine Bearbeitung wird nur mit Modus `update` auf die bekannte Revision gespeichert.
+- Löschen nutzt „Gelöschte Dateien“ der Dropbox statt des Drive-Papierkorbs.
+- Der lokale Cache aus Drive-Zeiten wird beim ersten Abgleich mit Dropbox ersetzt; bis dahin lehnt die App Änderungen an diesen Rezepten mit einem Hinweis ab. Das alte Google-Token entfernt die App beim Start.
 
 ### Prototyp (Phase 1): Stand und Ergebnisse
 

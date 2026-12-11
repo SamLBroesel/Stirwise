@@ -19,17 +19,17 @@ npm run format   # Prettier
 npm run build    # Produktions-Build nach dist/
 ```
 
-## Google Drive einrichten (einmalig)
+## Dropbox einrichten (einmalig)
 
-1. In der [Google Cloud Console](https://console.cloud.google.com/) ein Projekt anlegen.
-2. **APIs & Dienste → Bibliothek:** „Google Drive API“ aktivieren.
-3. **OAuth-Zustimmungsbildschirm:** Typ „Extern“, Status „Testmodus“, eigene Google-Adresse als Testnutzer eintragen. Bereiche `drive.file` und `drive.readonly` hinzufügen.
-4. **Anmeldedaten → OAuth-Client-ID** vom Typ „Webanwendung“ anlegen. Autorisierte JavaScript-Quellen:
-   - `http://localhost:5173` (Entwicklung)
-   - `https://<github-name>.github.io` (Produktion)
-5. Client-ID lokal in `.env.local` eintragen (Vorlage: `.env.example`) und auf GitHub als Repository-Variable `VITE_GOOGLE_CLIENT_ID` hinterlegen (**Settings → Secrets and variables → Actions → Variables**).
+1. Unter [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) eine App anlegen: „Scoped access“, „App folder“, Name „Stirwise“. Die App sieht dann nur den Ordner `Apps/Stirwise/` in der Dropbox.
+2. **Permissions:** `files.metadata.read`, `files.content.read` und `files.content.write` aktivieren und speichern.
+3. **Settings → OAuth 2 → Redirect URIs:** die Adressen der App eintragen, genau so, wie sie in der Adresszeile stehen (die Einstellungsseite der App zeigt die aktuelle an):
+   - `http://localhost:5173/` (Entwicklung)
+   - `https://<github-name>.github.io/<repo>/` (Produktion)
+4. **App key** lokal in `.env.local` eintragen (Vorlage: `.env.example`) und auf GitHub als Repository-Variable `VITE_DROPBOX_APP_KEY` hinterlegen (**Settings → Secrets and variables → Actions → Variables**).
+5. In der App unter Einstellungen „Mit Dropbox verbinden“. Die Rezepte gehören nach `Apps/Stirwise/rezepte/`, die Bilder nach `Apps/Stirwise/bilder/`.
 
-Die Client-ID ist öffentlich. Ein Client-Secret wird nicht gebraucht und darf nie ins Repository.
+Der App-Key ist öffentlich. Das App-Secret wird nicht gebraucht (PKCE) und darf nie ins Repository.
 
 ## Deployment auf GitHub Pages
 

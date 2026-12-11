@@ -1,13 +1,16 @@
 /**
  * The app was called "Kochbuch" before it became Stirwise. Its local storage then used the old name; the
- * data itself lives in Drive, so the old copies are simply removed once: the cached recipes and pictures,
+ * data itself lives in the cloud, so the old copies are simply removed once: the cached recipes and pictures,
  * the speech model cache (45 MB) and settings and sign-ins in localStorage. Everything is fetched again
  * under the new names (recipes by syncing, keys and sign-ins entered again).
+ * Also removed: the Google Drive sign-in from before the switch to Dropbox.
  */
 
 export const LEGACY_DATABASE = 'kochbuch';
 export const LEGACY_CACHE = 'kochbuch-models-v1';
 export const LEGACY_KEY_PREFIX = 'kochbuch.';
+/** Single keys that are no longer used. */
+export const LEGACY_KEYS = ['stirwise.driveToken'];
 
 export interface LegacyStorage {
   deleteDatabase(name: string): Promise<void>;
@@ -19,7 +22,8 @@ export interface LegacyStorage {
 /** Removes what the old name left behind. Never throws: a leftover must not keep the app from starting. */
 export async function removeLegacyStorage(storage: LegacyStorage): Promise<string[]> {
   const removed: string[] = [];
-  for (const key of storage.keys().filter((name) => name.startsWith(LEGACY_KEY_PREFIX))) {
+  const legacy = (name: string) => name.startsWith(LEGACY_KEY_PREFIX) || LEGACY_KEYS.includes(name);
+  for (const key of storage.keys().filter(legacy)) {
     storage.removeKey(key);
     removed.push(key);
   }

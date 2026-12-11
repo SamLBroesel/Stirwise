@@ -1,25 +1,20 @@
-import type { DriveFile } from '../lib/drive/driveClient';
-import {
-  canSyncSilently,
-  DriveImageSource,
-  DriveRecipeSource,
-  ensureSignedIn,
-  type SavedPicture,
-} from '../lib/drive/driveSession';
-import { IndexedDbImageStore, syncImages } from '../lib/images/imageSync';
+import type { SavedPicture, StirwiseFolder } from '../lib/dropbox/stirwiseFolder';
+import { IndexedDbImageStore, syncImages, type RemoteImageFile } from '../lib/images/imageSync';
 import { matchKey, pickImages } from '../lib/images/recipeImage';
 import { buildCatalog, type CatalogEntry } from '../lib/recipes/catalog';
 import { IndexedDbRecipeStore, type StoredRecipeFile } from '../lib/recipes/recipeStore';
 import { syncRecipes, type SyncReport } from '../lib/recipes/sync';
 import { getValue, openDatabase, putValue, STORES } from '../lib/storage/db';
+import { dropbox } from './dropbox.svelte';
+import { routeHref } from './routes';
 
 const LAST_SYNC_KEY = 'lastSync';
 /** Background syncs (start, back online, back in the app) run at most this often. */
 const BACKGROUND_SYNC_INTERVAL_MS = 10 * 60_000;
 
 /**
- * The recipe collection as the UI sees it: loaded from the local cache at start, refreshed from Drive in the
- * background when possible and on request. Cooking never depends on Drive; without a sync the cached recipes
+ * The recipe collection as the UI sees it: loaded from the local cache at start, refreshed from Dropbox in the
+ * background when possible and on request. Cooking never depends on Dropbox; without a sync the cached recipes
  * stay usable.
  */
 class Library {
@@ -51,18 +46,26 @@ class Library {
     }
   }
 
-  /** Must be started from a user gesture: without a valid token it opens the Google sign-in popup. */
-  sync(): Promise<void> {
+  /** Syncs now; without a Dropbox connection it first leaves for the Dropbox sign-in and comes back here. */
+  async sync(): Promise<void> {
+    if (dropbox.configured && !dropbox.connected) {
+      try {
+        await dropbox.connect(routeHref({ name: 'list' }));
+      } catch (error) {
+        this.error = message(error);
+      }
+      return;
+    }
     return this.run(false);
   }
 
   /**
-   * Syncs without asking: only when online and a token from an earlier sign-in is still valid, because
-   * a new sign-in needs a popup. Failures stay quiet; the cached recipes remain in use.
+   * Syncs without asking: only when online and connected to Dropbox, at most every few minutes.
+   * Failures stay quiet; the cached recipes remain in use.
    */
   syncInBackground(): Promise<void> {
     const recent = this.lastSync !== null && Date.now() - this.lastSync < BACKGROUND_SYNC_INTERVAL_MS;
-    if (recent || !navigator.onLine || !canSyncSilently()) return Promise.resolve();
+    if (recent || !navigator.onLine || !dropbox.connected) return Promise.resolve();
     return this.run(true);
   }
 
@@ -71,12 +74,12 @@ class Library {
     this.syncing = true;
     if (!silent) this.error = '';
     try {
-      const drive = await ensureSignedIn();
-      this.lastReport = await syncRecipes(new DriveRecipeSource(drive), this.store);
+      const folder = dropbox.files();
+      this.lastReport = await syncRecipes(folder, this.store);
       this.entries = buildCatalog(await this.store.loadAll());
       this.lastSync = Date.now();
       await putValue(this.db, STORES.settings, this.lastSync, LAST_SYNC_KEY);
-      await this.syncPictures(drive, silent);
+      await this.syncPictures(folder, silent);
     } catch (error) {
       if (silent) console.warn('Background sync failed', error);
       else this.error = message(error);
@@ -86,13 +89,10 @@ class Library {
   }
 
   /** Pictures are extra: if they fail, the recipes are still synced and usable. */
-  private async syncPictures(
-    drive: Awaited<ReturnType<typeof ensureSignedIn>>,
-    silent: boolean,
-  ): Promise<void> {
+  private async syncPictures(folder: StirwiseFolder, silent: boolean): Promise<void> {
     if (!this.imageStore) return;
     try {
-      await syncImages(new DriveImageSource(drive), this.imageStore);
+      await syncImages(folder, this.imageStore);
       await this.refreshImages();
     } catch (error) {
       if (silent) console.warn('Picture sync failed', error);
@@ -105,10 +105,10 @@ class Library {
     return this.imageUrls[matchKey(recipeFileName)];
   }
 
-  /** Caches a picture just saved to Drive, so it shows right away. */
+  /** Caches a picture just saved to Dropbox, so it shows right away. */
   async pictureSaved(saved: SavedPicture, jpeg: Blob): Promise<void> {
     if (!this.imageStore) return;
-    for (const id of saved.trashedIds) await this.imageStore.remove(id);
+    for (const id of saved.deletedIds) await this.imageStore.remove(id);
     const { id, name, modifiedTime } = saved.file;
     await this.imageStore.save({ id, fileName: name, modifiedTime, blob: jpeg });
     await this.refreshImages();
@@ -120,8 +120,8 @@ class Library {
     await this.refreshImages();
   }
 
-  /** Follows a rename in Drive, so the picture stays with its recipe. */
-  async picturesRenamed(files: DriveFile[]): Promise<void> {
+  /** Follows a rename in Dropbox, so the picture stays with its recipe. */
+  async picturesRenamed(files: RemoteImageFile[]): Promise<void> {
     if (!this.imageStore) return;
     const cached = new Map((await this.imageStore.loadAll()).map((image) => [image.id, image]));
     for (const file of files) {
@@ -145,14 +145,14 @@ class Library {
     setTimeout(() => old.forEach((url) => URL.revokeObjectURL(url)), 1000);
   }
 
-  /** Stores a recipe just saved to Drive (new or edited), so it shows right away without a sync. */
+  /** Stores a recipe just saved to Dropbox (new or edited), so it shows right away without a sync. */
   async addSaved(file: StoredRecipeFile): Promise<void> {
     if (!this.store) return;
     await this.store.save(file);
     this.entries = buildCatalog(await this.store.loadAll());
   }
 
-  /** Forgets a recipe deleted in Drive, without waiting for the next sync. */
+  /** Forgets a recipe deleted in Dropbox, without waiting for the next sync. */
   async removeLocal(id: string): Promise<void> {
     if (!this.store) return;
     await this.store.remove(id);

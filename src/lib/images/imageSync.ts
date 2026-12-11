@@ -1,9 +1,9 @@
 import { deleteValue, getAll, putValue, STORES } from '../storage/db';
 import { pickImages } from './recipeImage';
 
-/** A recipe picture as cached locally, so the list shows it offline. Drive stays the source of truth. */
+/** A recipe picture as cached locally, so the list shows it offline. Dropbox stays the source of truth. */
 export interface StoredImage {
-  /** Drive file id. */
+  /** Dropbox file id ("id:…"). */
   id: string;
   fileName: string;
   modifiedTime: string;
@@ -16,7 +16,7 @@ export interface RemoteImageFile {
   modifiedTime: string;
 }
 
-/** Where pictures come from; implemented by Google Drive ("Stirwise/bilder"), faked in tests. */
+/** Where pictures come from; implemented by Dropbox ("Apps/Stirwise/bilder"), faked in tests. */
 export interface ImageSource {
   /** Files in the picture folder; empty if the folder does not exist yet. */
   listImageFiles(): Promise<RemoteImageFile[]>;
@@ -51,7 +51,7 @@ export interface ImageSyncReport {
 }
 
 /**
- * Brings the local picture cache in line with Drive: downloads new and changed pictures (only the one that
+ * Brings the local picture cache in line with Dropbox: downloads new and changed pictures (only the one that
  * counts per recipe), removes the rest. Local pictures are only touched after the listing succeeded.
  */
 export async function syncImages(source: ImageSource, store: ImageStore): Promise<ImageSyncReport> {

@@ -1,11 +1,13 @@
 <script lang="ts">
+  import { dropbox } from '../app/dropbox.svelte';
   import { music } from '../app/music.svelte';
   import { routeHref } from '../app/routes';
   import { settings } from '../app/settings.svelte';
+  import { FOLDER_LABEL } from '../lib/dropbox/stirwiseFolder';
   import { DEFAULT_MODEL, SUGGESTED_MODELS } from '../lib/import/models';
 
   /**
-   * Settings: Claude API key and model for the recipe import (the key stays on this device),
+   * Settings: the Dropbox connection for recipes and pictures, Claude API key and model for the recipe import (the key stays on this device),
    * and the Spotify connection that turns music down while the app speaks.
    */
 
@@ -27,6 +29,28 @@
     keyInput = settings.apiKey;
     modelInput = settings.model;
     saved = 'Gespeichert.';
+  }
+
+  let dropboxBusy = $state(false);
+
+  async function connectDropbox(): Promise<void> {
+    dropboxBusy = true;
+    try {
+      await dropbox.connect(routeHref({ name: 'settings' }));
+    } catch (error) {
+      dropbox.error = error instanceof Error ? error.message : String(error);
+      dropboxBusy = false;
+    }
+  }
+
+  async function disconnectDropbox(): Promise<void> {
+    if (!confirm('Verbindung zur Dropbox trennen? Die Rezepte auf diesem Gerät bleiben erhalten.')) return;
+    dropboxBusy = true;
+    try {
+      await dropbox.disconnect();
+    } finally {
+      dropboxBusy = false;
+    }
   }
 
   let clientIdInput = $state(music.clientId);
@@ -57,6 +81,32 @@
 
 <a class="back" href={routeHref({ name: 'list' })}>← Alle Rezepte</a>
 <h1>Einstellungen</h1>
+
+<section>
+  <h2>Rezepte in der Dropbox</h2>
+  <p class="muted">
+    Rezepte und Bilder liegen in deiner Dropbox im Ordner <code>{FOLDER_LABEL}</code> (Rezepte in
+    <code>rezepte</code>, Bilder in <code>bilder</code>). Die App sieht nur diesen Ordner. Nach einmaligem
+    Verbinden gleicht sie im Hintergrund ab, ohne erneut zu fragen.
+  </p>
+  {#if !dropbox.configured}
+    <p class="muted">In dieser Version ist kein Dropbox-App-Key hinterlegt (VITE_DROPBOX_APP_KEY).</p>
+  {:else if dropbox.connected}
+    <p>Mit Dropbox verbunden.</p>
+    <div class="row">
+      <button onclick={disconnectDropbox} disabled={dropboxBusy}>Verbindung trennen</button>
+    </div>
+  {:else}
+    <div class="row">
+      <button class="primary" onclick={connectDropbox} disabled={dropboxBusy}>Mit Dropbox verbinden</button>
+    </div>
+    <p class="muted small">
+      In der Dropbox-App (dropbox.com/developers/apps) muss als Redirect URI genau diese Adresse eingetragen
+      sein: <code>{dropbox.redirectUri}</code>
+    </p>
+  {/if}
+  {#if dropbox.error}<p class="error">{dropbox.error}</p>{/if}
+</section>
 
 <section>
   <h2>Claude für den Rezept-Import</h2>

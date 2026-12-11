@@ -3,22 +3,16 @@
   import { library } from '../app/library.svelte';
   import { routeHref } from '../app/routes';
   import { settings } from '../app/settings.svelte';
-  import {
-    isDriveConfigured,
-    renameRecipeFile,
-    renameRecipeImages,
-    trashRecipeFile,
-    trashRecipeImages,
-    updateRecipeFile,
-  } from '../lib/drive/driveSession';
+  import { dropbox } from '../app/dropbox.svelte';
+  import { FOLDER_LABEL } from '../lib/dropbox/stirwiseFolder';
   import { normalizeRecipeFileName } from '../lib/recipes/fileName';
   import ImagePicker from './ImagePicker.svelte';
   import RecipeEditor from './RecipeEditor.svelte';
 
   /**
-   * Edits an existing recipe: the .cook text next to the live preview, saved back into the same Drive file.
+   * Edits an existing recipe: the .cook text next to the live preview, saved back into the same Dropbox file.
    * Changes can also be described in words and applied by Claude; the result lands in the editor for review.
-   * Below: the recipe's picture, then rename the file or move it to the Drive trash (the picture goes along).
+   * Below: the recipe's picture, then rename or delete the file (the picture goes along).
    */
 
   let { id, online }: { id: string; online: boolean } = $props();
@@ -67,8 +61,8 @@
   function save(): Promise<void> {
     return run('save', async () => {
       if (!entry) return;
-      const file = await updateRecipeFile(entry.id, text, entry.modifiedTime);
-      await library.addSaved({ id: file.id, fileName: file.name, modifiedTime: file.modifiedTime, text });
+      const file = await dropbox.files().updateRecipeFile(entry.id, text, entry.rev);
+      await library.addSaved({ id: file.id, fileName: file.name, rev: file.rev, text });
       location.hash = routeHref({ name: 'recipe', id: entry.id });
     });
   }
@@ -99,13 +93,14 @@
     return run('rename', async () => {
       if (!entry || !normalizedName || normalizedName === entry.fileName) return;
       const oldName = entry.fileName;
-      const file = await renameRecipeFile(entry.id, normalizedName);
-      await library.picturesRenamed(await renameRecipeImages(oldName, file.name));
+      const folder = dropbox.files();
+      const file = await folder.renameRecipeFile(entry.id, normalizedName);
+      await library.picturesRenamed(await folder.renameRecipeImages(oldName, file.name));
       // The cache keeps the saved text; unsaved edits in the editor stay untouched.
       await library.addSaved({
         id: file.id,
         fileName: file.name,
-        modifiedTime: file.modifiedTime,
+        rev: file.rev,
         text: entry.text,
       });
       newName = file.name;
@@ -114,12 +109,13 @@
 
   function remove(): Promise<void> {
     if (!entry) return Promise.resolve();
-    const question = `Rezept „${entry.title}“ löschen? Die Datei kommt in den Papierkorb von Google Drive und lässt sich dort 30 Tage lang wiederherstellen.`;
+    const question = `Rezept „${entry.title}“ löschen? Die Datei wird in der Dropbox gelöscht und lässt sich dort unter „Gelöschte Dateien“ wiederherstellen.`;
     if (!confirm(question)) return Promise.resolve();
     const recipeFileName = entry.fileName;
     return run('delete', async () => {
-      await trashRecipeFile(id);
-      await library.picturesRemoved(await trashRecipeImages(recipeFileName));
+      const folder = dropbox.files();
+      await folder.deleteRecipeFile(id);
+      await library.picturesRemoved(await folder.deleteRecipeImages(recipeFileName));
       await library.removeLocal(id);
       location.hash = routeHref({ name: 'list' });
     });
@@ -138,7 +134,7 @@
   <p class="error">Dieses Rezept gibt es auf diesem Gerät nicht (mehr).</p>
 {:else}
   <h1>Bearbeiten: {entry.title}</h1>
-  <p class="muted">Datei in Drive: Stirwise/rezepte/{entry.fileName}</p>
+  <p class="muted">Datei in Dropbox: {FOLDER_LABEL}/rezepte/{entry.fileName}</p>
 
   <ImagePicker fileName={entry.fileName} title={entry.title} {online} />
 
@@ -177,8 +173,8 @@
 
   {#if error}<p class="error">{error}</p>{/if}
   <div class="row actions">
-    <button class="primary" onclick={save} disabled={!changed || !!busy || !online || !isDriveConfigured()}>
-      {busy === 'save' ? 'Speichere …' : 'In Drive speichern'}
+    <button class="primary" onclick={save} disabled={!changed || !!busy || !online || !dropbox.configured}>
+      {busy === 'save' ? 'Speichere …' : 'In Dropbox speichern'}
     </button>
     <button onclick={cancel} disabled={!!busy}>Abbrechen</button>
     {#if !online}<span class="muted">Ohne Internet kann nicht gespeichert werden.</span>{/if}
@@ -186,7 +182,7 @@
 
   <section class="file">
     <h2>Datei</h2>
-    <label for="file-name">Dateiname in Drive</label>
+    <label for="file-name">Dateiname in Dropbox</label>
     <div class="row">
       <input id="file-name" bind:value={newName} spellcheck="false" />
       <button
@@ -265,5 +261,4 @@
   .file .row + .row {
     margin-top: 1.5rem;
   }
-
 </style>

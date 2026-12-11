@@ -1,7 +1,7 @@
 /**
  * Picture search without an API key: Openverse (openverse.org) indexes openly licensed pictures from
  * Wikimedia Commons, Flickr and others. Its API and most of the image hosts allow the browser to download,
- * so a hit can be saved into Drive. Anonymous use is rate-limited, which is plenty for an occasional search.
+ * so a hit can be saved into Dropbox. Anonymous use is rate-limited, which is plenty for an occasional search.
  */
 
 const API = 'https://api.openverse.org/v1/images/';

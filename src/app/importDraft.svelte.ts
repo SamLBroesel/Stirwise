@@ -1,13 +1,13 @@
-import { saveNewRecipeFile } from '../lib/drive/driveSession';
 import { importNotes } from '../lib/import/cookPrompt';
 import { parseRecipe } from '../lib/recipe/parser';
 import { normalizeRecipeFileName, recipeFileName } from '../lib/recipes/fileName';
+import { dropbox } from './dropbox.svelte';
 import { library } from './library.svelte';
 import { routeHref } from './routes';
 import { settings } from './settings.svelte';
 
 /**
- * The recipe being imported: source text, the .cook text from Claude (editable) and the save to Drive.
+ * The recipe being imported: source text, the .cook text from Claude (editable) and the save to Dropbox.
  * Kept outside the view, so leaving the page (e.g. to enter the API key) does not lose the work.
  */
 class ImportDraft {
@@ -54,17 +54,16 @@ class ImportDraft {
     }
   }
 
-  /** Must be started from a tap: it may open the Google sign-in to grant write access. */
   async save(): Promise<void> {
     if (this.saving || !this.cookText.trim()) return;
     this.saving = true;
     this.error = '';
     try {
-      const file = await saveNewRecipeFile(this.fileName, this.cookText);
+      const file = await dropbox.files().saveNewRecipeFile(this.fileName, this.cookText);
       await library.addSaved({
         id: file.id,
         fileName: file.name,
-        modifiedTime: file.modifiedTime,
+        rev: file.rev,
         text: this.cookText,
       });
       this.reset();

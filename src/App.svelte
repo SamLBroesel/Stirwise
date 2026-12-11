@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { dropbox } from './app/dropbox.svelte';
   import { library } from './app/library.svelte';
   import { music } from './app/music.svelte';
   import { router } from './app/router.svelte';
@@ -7,8 +8,6 @@
   import { settings } from './app/settings.svelte';
   import { timers } from './app/timers.svelte';
   import { voice } from './app/voice.svelte';
-  import { loadGoogleIdentity } from './lib/drive/driveClient';
-  import { isDriveConfigured } from './lib/drive/driveSession';
   import PrototypePage from './prototype/PrototypePage.svelte';
   import CookingMode from './views/CookingMode.svelte';
   import EditPage from './views/EditPage.svelte';
@@ -28,15 +27,13 @@
   });
 
   onMount(() => {
-    // Cached recipes first, then a quiet sync with Drive if that works without signing in again.
-    void library.load().then(() => library.syncInBackground());
+    // Cached recipes first, then a sync with Dropbox: right away after connecting, else quietly in the background.
+    void Promise.all([library.load(), dropbox.init()]).then(([, justConnected]) =>
+      justConnected ? library.sync() : library.syncInBackground(),
+    );
     void settings.load();
     void timers.init();
     void music.init();
-    // Load the Google sign-in script early, so the popup opens directly within the click on "abgleichen".
-    if (online && isDriveConfigured()) {
-      loadGoogleIdentity().catch((error: unknown) => console.warn('Google sign-in script not loaded', error));
-    }
   });
 </script>
 

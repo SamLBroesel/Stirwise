@@ -1,11 +1,11 @@
 /**
- * One picture per recipe, found by name: "Stirwise/bilder/Rindergulasch.jpg" belongs to
- * "Stirwise/rezepte/Rindergulasch.cook". The recipe file stays untouched; renaming or deleting a recipe in the
+ * One picture per recipe, found by name: "Apps/Stirwise/bilder/Rindergulasch.jpg" in Dropbox belongs to
+ * "Apps/Stirwise/rezepte/Rindergulasch.cook". The recipe file stays untouched; renaming or deleting a recipe in the
  * app takes its picture along. The app always saves JPEG; pictures put there on the PC may also be PNG or WebP.
  */
 
 export const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'];
-/** Longer side of saved pictures: sharp on the tablet, small in Drive and in the local cache. */
+/** Longer side of saved pictures: sharp on the tablet, small in Dropbox and in the local cache. */
 export const MAX_IMAGE_SIDE = 1200;
 export const IMAGE_QUALITY = 0.85;
 
