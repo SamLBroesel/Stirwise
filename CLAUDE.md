@@ -88,9 +88,9 @@ Sprachfunktionen lassen sich nicht sinnvoll automatisiert testen. Logik dahinter
 
 - Kommentare im Issue und im Pull Request auf Deutsch, kurz und ohne Fachjargon.
 - Ist der Wunsch unklar oder gibt es mehrere sinnvolle Wege: zuerst im Issue nachfragen (konkrete Fragen, gern mit Vorschlag), nicht raten. Die Antwort kommt als neuer Kommentar mit `@claude`.
-- Nie direkt auf `main` pushen. Immer auf dem eigenen Branch committen und pushen; den Pull Request (mit `Closes #…`) legt der Workflow danach selbst an und schaltet Auto-Merge ein. GitHub mergt, sobald die CI (Typprüfung und Tests) grün ist; der Merge deployt. Keinen eigenen Pull Request und keinen „Create PR“-Link anlegen. Nur committen, was fertig ist: Unfertiges, Rückfragen und Vorschläge gehören als Kommentar ins Issue, nicht als Commit.
+- Nie direkt auf `main` pushen. Immer auf dem eigenen Branch committen und pushen; danach selbst den Pull Request anlegen und Auto-Merge einschalten: `gh pr create --base main --title "<Titel des Issues>" --body "Closes #<Nummer> …"` (Text: was sich für den Nutzer ändert, was von Hand zu prüfen ist, am Ende „🤖 Generated with [Claude Code](https://claude.com/claude-code)“), dann `gh pr merge <Nummer> --auto --squash --delete-branch`. Gibt es für den Branch schon einen offenen Pull Request (`gh pr list --head <Branch>`), nur weitere Commits pushen. GitHub mergt, sobald die CI (Typprüfung und Tests) grün ist; der Merge deployt. Nur committen, was fertig ist: Unfertiges, Rückfragen und Vorschläge gehören als Kommentar ins Issue, nicht als Commit.
 - Vor dem Commit `npm run check` und `npm run test`. Sind sie nicht grün, nicht committen, sondern im Issue sagen, was fehlt (ein roter Stand würde zwar nicht gemergt, bliebe aber als offener PR liegen).
-- Im Abschlusskommentar im Issue beschreiben, was sich für den Nutzer ändert und was auf dem Tablet oder Handy von Hand zu prüfen ist (Sprache, Timer, Kochmodus lassen sich nicht automatisch testen); der Pull Request verweist darauf.
+- Im Pull Request und kurz im Abschlusskommentar im Issue beschreiben, was sich für den Nutzer ändert und was auf dem Tablet oder Handy von Hand zu prüfen ist (Sprache, Timer, Kochmodus lassen sich nicht automatisch testen); im Kommentar den Link zum Pull Request nennen.
 
 ## Projektphasen
 
