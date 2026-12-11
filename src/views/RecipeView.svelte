@@ -95,6 +95,16 @@
     {/if}
   </section>
 
+  {#if recipe.prep}
+    <section>
+      <h2>Mise en place</h2>
+      <StepText step={recipe.prep} />
+      {#each recipe.prep.tips as tip, tipIndex (tipIndex)}
+        <aside class="tip">{tip}</aside>
+      {/each}
+    </section>
+  {/if}
+
   <section>
     <h2>Zubereitung</h2>
     <ol class="steps">

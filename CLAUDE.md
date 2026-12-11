@@ -63,6 +63,7 @@ Jedes Rezept ist eine `.cook`-Datei in `Apps/Stirwise/rezepte/` (Dropbox). Bilde
 | Portionen als Bereich       | `servings: 2-3`                                                      | Umrechnung bezieht sich auf die Untergrenze                                |
 | Allgemeiner Tipp            | `> …` vor dem ersten Schritt                                         | vor Kochstart angezeigt, auf Wunsch vorgelesen                             |
 | Tipp zu einem Schritt       | `> …` nach dem Schritt                                               | unter genau diesem Schritt                                                 |
+| Mise en place (optional)    | erster Block `= Mise en place` vor allen Schritten                   | kein Schritt; Kochmodus zeigt ihn auf Wunsch auf dem Startbildschirm. Ohne Block: Zutatenliste und Geräte als Ersatz |
 
 Weitere Regeln: Dezimalzahlen in der Datei mit Punkt (`2.5`), in der Anzeige und Sprachausgabe mit Komma. Brüche (`1/2`) werden unterstützt. Einheiten werden für die Sprachausgabe ausgeschrieben („EL“ → „Esslöffel“). Eine Zutat, die zweimal vorkommt, steht beim zweiten Mal ohne `@`.
 
