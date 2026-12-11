@@ -18,6 +18,12 @@ export const PENDING_KEY = 'stirwise.dropboxPending';
 
 /** Access tokens this close to expiry are refreshed first. */
 const REFRESH_MARGIN_MS = 60_000;
+/**
+ * Waits before repeating a token request Dropbox answered with "too many requests" or a server error. On the
+ * first sign-in Dropbox creates the app folder, which can hit a short-lived internal limit (HTTP 429).
+ */
+const RETRY_DELAYS_MS = [1_000, 3_000, 6_000];
+const MAX_RETRY_AFTER_MS = 15_000;
 
 export class DropboxAuthError extends Error {
   constructor(
@@ -107,6 +113,8 @@ export class DropboxAuth implements TokenProvider {
     private readonly fetchImpl: typeof fetch = (...args) => fetch(...args),
     /** Called when the connection is made or lost. */
     private readonly onChange: () => void = () => undefined,
+    private readonly sleep: (ms: number) => Promise<void> = (ms) =>
+      new Promise((resolve) => setTimeout(resolve, ms)),
   ) {}
 
   get connected(): boolean {
@@ -210,15 +218,18 @@ export class DropboxAuth implements TokenProvider {
   }
 
   private async tokenRequest(fields: Record<string, string>): Promise<TokenResponse> {
-    let response: Response;
-    try {
-      response = await this.fetchImpl(DROPBOX_TOKEN_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ ...fields, client_id: this.appKey }).toString(),
-      });
-    } catch {
-      throw new DropboxAuthError('network', 'Dropbox ist nicht erreichbar. Besteht eine Internetverbindung?');
+    let response = await this.postToken(fields);
+    for (const delay of RETRY_DELAYS_MS) {
+      if (!isTemporary(response.status)) break;
+      await response.body?.cancel();
+      await this.sleep(retryDelay(response, delay));
+      response = await this.postToken(fields);
+    }
+    if (isTemporary(response.status)) {
+      throw new DropboxAuthError(
+        'busy',
+        'Dropbox ist gerade überlastet. Bitte in ein paar Minuten noch einmal versuchen.',
+      );
     }
     if (!response.ok) {
       const body = (await response.json().catch(() => ({}))) as { error?: string };
@@ -227,7 +238,7 @@ export class DropboxAuth implements TokenProvider {
         code,
         code === 'invalid_grant'
           ? 'Die Dropbox-Anmeldung ist nicht mehr gültig. Bitte neu verbinden.'
-          : `Dropbox-Anmeldung fehlgeschlagen (${code}).`,
+          : `Dropbox-Anmeldung fehlgeschlagen (${code.length > 80 ? `${code.slice(0, 80)} …` : code}).`,
       );
     }
     const token = (await response.json()) as Partial<TokenResponse>;
@@ -235,6 +246,18 @@ export class DropboxAuth implements TokenProvider {
       throw new DropboxAuthError('no_access_token', 'Dropbox hat keinen Zugangsschlüssel geliefert.');
     }
     return { expires_in: 14_400, ...token } as TokenResponse;
+  }
+
+  private async postToken(fields: Record<string, string>): Promise<Response> {
+    try {
+      return await this.fetchImpl(DROPBOX_TOKEN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ ...fields, client_id: this.appKey }).toString(),
+      });
+    } catch {
+      throw new DropboxAuthError('network', 'Dropbox ist nicht erreichbar. Besteht eine Internetverbindung?');
+    }
   }
 
   private accept(token: TokenResponse): void {
@@ -248,4 +271,14 @@ export class DropboxAuth implements TokenProvider {
     this.storage.removeItem(AUTH_KEY);
     this.onChange();
   }
+}
+
+function isTemporary(status: number): boolean {
+  return status === 429 || status >= 500;
+}
+
+/** Retry-After from Dropbox if given (capped), else the next step of the back-off. */
+function retryDelay(response: Response, fallbackMs: number): number {
+  const seconds = Number(response.headers.get('Retry-After'));
+  return seconds > 0 ? Math.min(seconds * 1000, MAX_RETRY_AFTER_MS) : fallbackMs;
 }

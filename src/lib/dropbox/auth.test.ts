@@ -27,9 +27,16 @@ const redirectUri = 'https://example.test/Stirwise/';
 
 function setup(fetchImpl: typeof fetch, storage = new MemoryStorage()) {
   const onChange = vi.fn();
-  const auth = new DropboxAuth('app-key', redirectUri, storage, fetchImpl, onChange);
-  return { auth, storage, onChange };
+  const sleep = vi.fn(async () => undefined);
+  const auth = new DropboxAuth('app-key', redirectUri, storage, fetchImpl, onChange, sleep);
+  return { auth, storage, onChange, sleep };
 }
+
+const rateLimited = () =>
+  Response.json(
+    { error: 'Request has been rate limited! See drl/fs-rate-limit. ORIGINAL STACK TRACE: …' },
+    { status: 429 },
+  );
 
 async function startLogin(auth: DropboxAuth): Promise<URLSearchParams> {
   return new URL(await auth.authorizeUrl('#/einstellungen')).searchParams;
@@ -88,6 +95,33 @@ describe('DropboxAuth', () => {
     expect(onChange).toHaveBeenCalled();
     await expect(auth.getAccessToken()).resolves.toBe('sl.A');
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('repeats the code exchange when Dropbox is briefly rate limited (first sign-in)', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(rateLimited())
+      .mockResolvedValueOnce(new Response('', { status: 429, headers: { 'Retry-After': '2' } }))
+      .mockResolvedValueOnce(
+        Response.json({ access_token: 'sl.A', expires_in: 14400, refresh_token: 'R', account_id: 'dbid:1' }),
+      );
+    const { auth, sleep } = setup(fetchMock);
+    const state = (await startLogin(auth)).get('state');
+    await auth.completeLogin({ code: 'C', state, error: null });
+    expect(auth.connected).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(sleep.mock.calls).toEqual([[1000], [2000]]);
+  });
+
+  it('gives up after a few tries with a short German message instead of the server text', async () => {
+    const fetchMock = vi.fn(async () => rateLimited());
+    const { auth } = setup(fetchMock);
+    const state = (await startLogin(auth)).get('state');
+    const result = auth.completeLogin({ code: 'C', state, error: null });
+    await expect(result).rejects.toMatchObject({ code: 'busy' });
+    await expect(result).rejects.toThrow('Dropbox ist gerade überlastet.');
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(auth.connected).toBe(false);
   });
 
   it('refuses an answer with a foreign state', async () => {
