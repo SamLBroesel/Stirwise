@@ -1,6 +1,9 @@
 # Change requests via GitHub issues: Claude implements them on a branch and answers in the issue.
 # Starts when an issue gets the label "claude", or when an issue, comment or review contains "@claude".
-# Merging the resulting pull request into main deploys via deploy.yml.
+# When Claude pushed commits for an issue, the last step opens a pull request ("Closes #…") and turns on
+# auto-merge: GitHub merges it as soon as CI is green, and the merge into main deploys via deploy.yml.
+# Needs once in the repository settings: "Allow auto-merge" and a branch rule for main that requires the
+# CI check "check" (otherwise auto-merge would merge without waiting for the tests).
 #
 # Who may use it: the repository owner plus the GitHub logins in the repository variable CLAUDE_USERS
 # (Settings → Secrets and variables → Actions → Variables), written as a JSON list: ["alice","bob"].
@@ -61,6 +64,7 @@ jobs:
       # Dependencies first, so Claude can run the type check and the tests.
       - run: npm ci
       - uses: anthropics/claude-code-action@v1
+        id: claude
         with:
           # Set one of the two repository secrets: CLAUDE_CODE_OAUTH_TOKEN (Claude subscription,
           # created with `claude setup-token`) or ANTHROPIC_API_KEY (pay per use).
@@ -68,3 +72,40 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           label_trigger: claude
           claude_args: '--allowedTools "Bash(npm run check),Bash(npm run test),Bash(npm run lint),Bash(npm run build)"'
+
+      # Pull request with auto-merge for work on an issue (not for follow-ups inside an existing pull request).
+      # Uses the Claude app token: unlike the workflow's own GITHUB_TOKEN, its pull request starts CI and its
+      # merge starts the deployment.
+      - name: Open pull request with auto-merge
+        if: >-
+          steps.claude.outputs.branch_name != '' &&
+          (github.event_name == 'issues' ||
+            (github.event_name == 'issue_comment' && !github.event.issue.pull_request))
+        env:
+          GH_TOKEN: ${{ steps.claude.outputs.github_token || github.token }}
+          BRANCH: ${{ steps.claude.outputs.branch_name }}
+          ISSUE: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          set -euo pipefail
+          # Claude only asked a question in the issue, or changed nothing: no pull request.
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            echo "Branch $BRANCH was not pushed, nothing to merge."
+            exit 0
+          fi
+          ahead=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$BRANCH" --jq .ahead_by)
+          if [ "$ahead" -eq 0 ]; then
+            echo "Branch $BRANCH has no new commits, nothing to merge."
+            exit 0
+          fi
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json url --jq '.[0].url // ""')
+          if [ -z "$pr" ]; then
+            body=$(printf '%s\n\n%s\n\n%s\n\n%s\n' \
+              "Closes #$ISSUE" \
+              "Umgesetzt von Claude. Was sich ändert und was auf Tablet oder Handy von Hand zu prüfen ist, steht im Kommentar im Ticket." \
+              "Wird automatisch gemergt (und damit veröffentlicht), sobald Typprüfung und Tests grün sind. Zum Anhalten: „Disable auto-merge“ oder den Pull Request schließen." \
+              "🤖 Generated with [Claude Code](https://claude.com/claude-code)")
+            pr=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --title "$TITLE" --body "$body")
+          fi
+          gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch
+          echo "Auto-merge on: $pr"

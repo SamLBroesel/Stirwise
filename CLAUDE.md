@@ -87,9 +87,9 @@ Sprachfunktionen lassen sich nicht sinnvoll automatisiert testen. Logik dahinter
 
 - Kommentare im Issue und im Pull Request auf Deutsch, kurz und ohne Fachjargon.
 - Ist der Wunsch unklar oder gibt es mehrere sinnvolle Wege: zuerst im Issue nachfragen (konkrete Fragen, gern mit Vorschlag), nicht raten. Die Antwort kommt als neuer Kommentar mit `@claude`.
-- Nie direkt auf `main` pushen. Immer eigener Branch und Pull Request, der das Issue verlinkt (`Closes #…`). Gemergt wird nur vom Nutzer; der Merge deployt.
-- Vor dem Commit `npm run check` und `npm run test`. Sind sie nicht grün, im PR sagen, was fehlt.
-- Im PR beschreiben, was sich für den Nutzer ändert und was auf dem Tablet oder Handy von Hand zu prüfen ist (Sprache, Timer, Kochmodus lassen sich nicht automatisch testen).
+- Nie direkt auf `main` pushen. Immer auf dem eigenen Branch committen und pushen; den Pull Request (mit `Closes #…`) legt der Workflow danach selbst an und schaltet Auto-Merge ein. GitHub mergt, sobald die CI (Typprüfung und Tests) grün ist; der Merge deployt. Keinen eigenen Pull Request und keinen „Create PR“-Link anlegen. Nur committen, was fertig ist: Unfertiges, Rückfragen und Vorschläge gehören als Kommentar ins Issue, nicht als Commit.
+- Vor dem Commit `npm run check` und `npm run test`. Sind sie nicht grün, nicht committen, sondern im Issue sagen, was fehlt (ein roter Stand würde zwar nicht gemergt, bliebe aber als offener PR liegen).
+- Im Abschlusskommentar im Issue beschreiben, was sich für den Nutzer ändert und was auf dem Tablet oder Handy von Hand zu prüfen ist (Sprache, Timer, Kochmodus lassen sich nicht automatisch testen); der Pull Request verweist darauf.
 
 ## Projektphasen
 
