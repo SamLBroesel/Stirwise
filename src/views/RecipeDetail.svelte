@@ -66,6 +66,7 @@
     padding: 0 1.25rem;
     border-radius: 12px;
     border: 2px solid var(--c-border);
+    background: var(--c-button);
     color: var(--c-text);
     font-weight: 600;
     text-decoration: none;
@@ -76,6 +77,6 @@
   }
 
   .edit:hover {
-    background: var(--c-hover);
+    background: var(--c-button-hover);
   }
 </style>

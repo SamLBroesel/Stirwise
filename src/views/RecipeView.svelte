@@ -65,7 +65,7 @@
     <aside class="tip">{tip}</aside>
   {/each}
 
-  <section>
+  <section class="card">
     <h2>Zutaten</h2>
     <table class="ingredients">
       <tbody>
@@ -96,7 +96,7 @@
   </section>
 
   {#if recipe.prep}
-    <section>
+    <section class="card">
       <h2>Mise en place</h2>
       <StepText step={recipe.prep} />
       {#each recipe.prep.tips as tip, tipIndex (tipIndex)}
@@ -107,9 +107,9 @@
 
   <section>
     <h2>Zubereitung</h2>
-    <ol class="steps">
+    <ol class="steps" role="list">
       {#each recipe.steps as step, index (index)}
-        <li>
+        <li class="card">
           {#if step.title}<h3>{step.title}</h3>{/if}
           <StepText {step} />
           {#each step.tips as tip, tipIndex (tipIndex)}
@@ -129,6 +129,24 @@
 
   header p {
     margin: 0;
+  }
+
+  /* Ingredients, mise en place and every step sit on their own lighter card with a frame. */
+  .card {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sw-divider);
+    border-radius: 20px;
+    background: var(--sw-surface);
+    box-shadow: var(--sw-shadow);
+  }
+
+  .card h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .card > :global(:last-child) {
+    margin-bottom: 0;
   }
 
   .tip {
@@ -173,13 +191,55 @@
   }
 
   .steps {
-    padding-left: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
+    counter-reset: step;
+  }
+
+  /* Each step its own card; the number sits in a dark circle on the left. */
+  .steps li {
+    position: relative;
+    margin: 0;
+    padding-left: 3.75rem;
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sw-dark);
+    color: var(--sw-on-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      padding: 0.75rem 1rem;
+    }
+
+    .steps li {
+      padding-left: 3.25rem;
+    }
+
+    .steps li::before {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
   }
 
   .steps h3 {
-    margin: 0;
+    margin: 0 0 0.25rem;
     font-size: 1.15rem;
   }
 

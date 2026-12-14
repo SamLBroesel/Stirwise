@@ -158,7 +158,7 @@ Unter Windows wird dadurch in der Regel Segoe UI verwendet. Keine zusätzliche S
 
 ### Nebenbutton und weitere Zustände
 
-- Auf Grau/Beige: transparenter Hintergrund, fast schwarze Schrift, dunkle Kontur; bei Hover hellere beigefarbene Fläche.
+- Auf Grau/Beige: helle beigefarbene Fläche `#DED3C0`, fast schwarze Schrift, dunkle Kontur `#514C44`; bei Hover Steinfläche `#C9C1B4`. (Geändert am 14.12.2026: transparente Nebenbuttons waren auf Greige kaum vom Hintergrund zu unterscheiden.)
 - Auf Anthrazit: transparente Fläche, helle beigefarbene Schrift und Kontur; bei Hover `#3A3833`.
 - Zusätzliche dunkle Buttonvariante: Anthrazit mit heller beigefarbener Schrift.
 - Destruktive Aktion: dunkles Rot `#6F201D` mit heller Schrift; Hover `#591A17`.
@@ -181,6 +181,12 @@ Unter Windows wird dadurch in der Regel Segoe UI verwendet. Keine zusätzliche S
 - Auswahl durch goldene Außenmarkierung plus dunkle Kontur und Häkchen oder eindeutige Beschriftung zeigen.
 - Keine weißen Kartenflächen. Kleine Kennzeichnungen beige oder gedämpft goldfarben.
 - Interaktive Karten erhalten einen sichtbaren Tastaturfokus.
+
+### Rezeptabschnitte (Rezeptansicht und Vorschau beim Bearbeiten)
+
+- Zutaten, Mise en place und jeder einzelne Zubereitungsschritt stehen in einer eigenen steinfarbenen Karte `#C9C1B4` mit feiner warmer Kontur, Standard-Schatten und 20 px Radius.
+- Schritte tragen ihre Nummer in einem kleinen anthrazitfarbenen Kreis mit hellbeiger Ziffer links oben in der Karte.
+- Tipps innerhalb einer Karte bleiben helle Tippflächen `#DED3C0` mit goldenem Rand links und heben sich so von der Karte ab.
 
 ### Formulare
 

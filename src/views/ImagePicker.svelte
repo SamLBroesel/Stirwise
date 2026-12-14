@@ -305,13 +305,14 @@
     padding: 0 1rem;
     border: 2px solid var(--c-border);
     border-radius: 12px;
+    background: var(--c-button);
     color: var(--c-text);
     font-weight: 600;
     text-decoration: none;
   }
 
   .button:hover {
-    background: var(--c-hover);
+    background: var(--c-button-hover);
   }
 
   .hits {

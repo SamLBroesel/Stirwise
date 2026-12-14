@@ -56,6 +56,8 @@
   --c-highlight: var(--sw-gold-text);
   --c-error: var(--sw-error);
   --c-primary-border: var(--sw-input-border);
+  --c-button: var(--sw-surface-raised);
+  --c-button-hover: var(--sw-surface);
   --c-disabled-bg: #b6afa2;
   --c-disabled-text: #514c44;
   --c-disabled-border: #514c44;
@@ -84,6 +86,8 @@
   --c-highlight: var(--sw-gold);
   --c-error: var(--sw-error-on-dark);
   --c-primary-border: var(--sw-gold);
+  --c-button: transparent;
+  --c-button-hover: var(--sw-dark-hover);
   --c-disabled-bg: var(--sw-dark-hover);
   --c-disabled-text: var(--sw-on-dark-muted);
   --c-disabled-border: var(--sw-dark-border);
@@ -126,10 +130,10 @@ select {
   color: var(--c-muted);
 }
 
-/* Secondary button: transparent with text-colored outline. */
+/* Secondary button: light beige surface with dark outline on greige (transparent on anthracite). */
 button {
   cursor: pointer;
-  background: transparent;
+  background: var(--c-button);
   font-weight: 600;
   transition:
     background-color 160ms,
@@ -137,7 +141,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--c-hover);
+  background: var(--c-button-hover);
 }
 
 /* Primary button: gold with near-black text, never white text on gold. */
