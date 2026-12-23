@@ -153,6 +153,17 @@
         {busy === 'claude' ? 'Ändere …' : 'Mit Claude ändern'}
       </button>
     </div>
+    <div class="row">
+      <button
+        onclick={() => {
+          instruction =
+            'Bring das Rezept ins korrekte Format (Metadaten, Schritte, Zutaten, Timer). Inhalt nicht ändern.';
+        }}
+        disabled={!!busy}
+      >
+        Ins korrekte Format bringen
+      </button>
+    </div>
     {#if claudeStatus}<p class="muted">{claudeStatus}</p>{/if}
     {#if settings.loaded && !settings.apiKey}
       <p class="muted">
