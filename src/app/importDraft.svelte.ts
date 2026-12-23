@@ -27,8 +27,20 @@ class ImportDraft {
   readonly fileName = $derived(
     this.fileNameInput.trim()
       ? normalizeRecipeFileName(this.fileNameInput)
-      : recipeFileName(this.parsed.recipe.metadata.title),
+      : recipeFileName(this.parsed.recipe.metadata.title ?? firstLine(this.cookText)),
   );
+
+  /**
+   * Takes the pasted text as it is, without Claude. It may not follow the .cook format yet;
+   * it can be saved anyway and converted later (edit page, "Mit Claude ändern").
+   */
+  useManually(): void {
+    if (!this.source.trim()) return;
+    this.cookText = this.source;
+    this.rounds = 0;
+    this.error = '';
+    this.fileNameInput = '';
+  }
 
   async convert(): Promise<void> {
     if (this.converting || !this.source.trim()) return;
@@ -82,6 +94,11 @@ class ImportDraft {
     this.error = '';
     this.rounds = 0;
   }
+}
+
+function firstLine(text: string): string {
+  const line = text.split('\n').find((l) => l.trim() !== '' && l.trim() !== '---') ?? '';
+  return line.replace(/^\s*(title:|[#=>]+)\s*/i, '').trim();
 }
 
 function message(error: unknown): string {

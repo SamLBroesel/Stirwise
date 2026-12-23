@@ -45,6 +45,9 @@
     <button class="primary" onclick={() => draft.convert()} disabled={!canConvert}>
       {draft.converting ? 'Wandle um …' : draft.cookText ? 'Erneut umwandeln' : 'Mit Claude umwandeln'}
     </button>
+    <button onclick={() => draft.useManually()} disabled={!draft.source.trim() || draft.converting}>
+      Ohne Claude übernehmen
+    </button>
     {#if draft.status}<span class="muted">{draft.status}</span>{/if}
     {#if !online}<span class="muted">Ohne Internet ist keine Umwandlung möglich.</span>{/if}
   </div>
@@ -55,6 +58,12 @@
 {#if draft.cookText}
   <section class="result">
     <h2>Ergebnis prüfen</h2>
+    {#if draft.rounds === 0}
+      <p class="muted">
+        Der Text ist unverändert übernommen. Du kannst ihn so speichern und später beim Rezept über
+        „Bearbeiten“ von Claude ins richtige Format bringen lassen.
+      </p>
+    {/if}
     {#if draft.rounds === 2}
       <p class="muted">Claude hat die Datei nach einer Prüfung durch die App einmal korrigiert.</p>
     {/if}
